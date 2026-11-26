@@ -128,6 +128,7 @@ add_filter(
 		$data['areaServed']    = array( '@type' => 'AdministrativeArea', 'name' => 'Nouvelle-Aquitaine' );
 		$data['sameAs']        = array_values( array_unique( array_merge( (array) ( $data['sameAs'] ?? array() ), array( 'https://www.linkedin.com/company/aepcna' ) ) ) );
 		$data['knowsAbout']    = array( 'Performance industrielle', 'Lean', 'Usine du futur', 'RSE', 'Stratégie d\'entreprise', 'Transformation des organisations', 'Formation professionnelle', 'Management' );
+		$data['award']         = array( 'Label RSE LUCIE (métiers du conseil)', 'Offre RSE référencée Néo Terra – Région Nouvelle-Aquitaine (parcours Actionnable)' );
 		return $data;
 	}
 );

@@ -194,6 +194,9 @@
 .encart-sombre--large.salon .wp-block-buttons { flex-direction: column; align-items: stretch; }
 @media (max-width: 1024px) { .encart-sombre--large.salon .wp-block-buttons { flex-direction: row; align-items: center; } }
 
+.badge.badge--obtenu { background: #2F7D5B; color: #FFFFFF; }
+.badge.badge--obtenu::before { content: '✓ '; }
+
 /* ---------- 4. En-tête : une ombre dès que la page défile ---------- */
 header.wp-block-template-part { transition: box-shadow 200ms ease; }
 header.wp-block-template-part.est-defile { box-shadow: 0 10px 24px -18px rgba(11, 42, 71, .55); }

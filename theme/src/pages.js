@@ -60,7 +60,7 @@ module.exports = function pages(BASE) {
     ]),
   ]);
   const garantie = (variante, badge, titre_, texte) => g(`garantie${variante ? ' garantie--' + variante : ''}`, [
-    ...(badge ? [p('badge', 'En cours')] : []), t(3, 'garantie__titre', titre_), p('garantie__texte', texte),
+    ...(badge ? [p(badge === 'obtenu' ? 'badge badge--obtenu' : 'badge', badge === 'obtenu' ? 'Obtenu' : 'En cours')] : []), t(3, 'garantie__titre', titre_), p('garantie__texte', texte),
   ]);
 
   const sectionEcosysteme =
@@ -79,7 +79,7 @@ module.exports = function pages(BASE) {
             img('logo-cinov-na', 'Cinov Nouvelle-Aquitaine', 'logo-tuile logo-h96', 'full', 'https://www.cinov.fr/regions/nouvelle-aquitaine'),
             img('logo-agence-lucie', 'Agence LUCIE', 'logo-tuile', 'full', 'https://agence-lucie.com/'),
           ]),
-          p('logos__note', '<strong>Agence LUCIE</strong>, partenaire de l’AEPC : plus de 20 consultants labellisés RSE dans le cadre de ce partenariat.'),
+          p('logos__note', '<strong>Agence LUCIE</strong>, partenaire de l’AEPC : l’association est labellisée RSE LUCIE, et plus de 20 de ses consultants sont labellisés RSE dans le cadre de ce partenariat.'),
         ]),
         g('logos__groupe', [p('logos__libelle', 'Membre de'), img('logo-adi-na', 'ADI Nouvelle-Aquitaine', 'logo-tuile', 'full', 'https://www.adi-na.fr/')]),
       ]),
@@ -99,7 +99,7 @@ module.exports = function pages(BASE) {
       t(2, 'titre-section', 'Nos engagements et garanties'),
       g('grille-4', [
         garantie('', false, 'Charte de déontologie', 'Partagée par tous nos membres et partenaires, avec formation continue obligatoire.'),
-        garantie('verte', true, 'Labellisation RSE LUCIE', 'Label RSO dédié aux métiers du conseil : nous appliquons à nous-mêmes ce que nous recommandons.'),
+        garantie('verte', 'obtenu', 'Labellisée RSE LUCIE', 'L’AEPC Nouvelle-Aquitaine a obtenu le label LUCIE, label RSE dédié aux métiers du conseil : nous appliquons à nous-mêmes ce que nous recommandons.'),
         garantie('', true, 'Qualiopi', 'Certification qualité de nos actions de formation.'),
         garantie('bleue', false, 'Un cadre sécurisé', 'Vous contractez avec une association structurée : contrat unique, facturation unique, responsabilité claire.'),
       ]),
@@ -350,7 +350,7 @@ module.exports = function pages(BASE) {
       ]),
       g('grille-3', [
         carte('Notre origine', 'Tous issus de la CPC NA', "Nos consultants sont membres de la Chambre Professionnelle du Conseil de Nouvelle-Aquitaine, première instance représentative des consultants indépendants de la région depuis plus de 30 ans."),
-        carte('Notre exigence', 'Une charte de déontologie', 'Partagée par tous nos membres et partenaires, avec formation continue obligatoire. Démarches Qualiopi et labellisation RSE LUCIE engagées.'),
+        carte('Notre exigence', 'Une charte de déontologie', 'Partagée par tous nos membres et partenaires, avec formation continue obligatoire. L’AEPC est labellisée RSE LUCIE ; démarche Qualiopi engagée.'),
         carte('Notre méthode', 'Une coordination dédiée', "Pour chaque mission, une cellule de coordination compose l'équipe d'experts selon la filière et la proximité géographique, suit l'avancement et contrôle les livrables."),
       ]),
       g('encart-sombre encart-sombre--large', [

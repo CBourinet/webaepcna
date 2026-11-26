@@ -5,7 +5,7 @@ const path = require('path');
 const { groupe: g, para: p, bouton: b, boutons: bs } = require('./blocs');
 
 const BASE = process.argv[2] ?? '/site';
-const VERSION = '1.9.4';
+const VERSION = '1.9.5';
 const RACINE = path.join(__dirname, '..');
 const THEME = path.join(RACINE, 'aepcna');
 const U = chemin => `${BASE}${chemin}`;
@@ -309,6 +309,7 @@ Faits clés :
 - Actionnable : parcours RSE pour PME, offre RSE référencée Néo Terra par la Région Nouvelle-Aquitaine, porté avec la Fédération Cinov Nouvelle-Aquitaine ; cohorte de 3 à 8 entreprises, 6 jours + 3 jours à la carte sur 6 mois, 25 experts, rapport RSE en fin de parcours ; 2 227,50 € HT par entreprise ; prochaine cohorte « Impulse » le 12 janvier 2027. Référencement : catalogue des offres et labels RSE reconnus par la Région (https://www.calameo.com/read/0060092718ce69b679e0c), annonce régionale (https://entreprises.nouvelle-aquitaine.fr/actualites/un-referencement-regional-pour-structurer-les-demarches-rse), catalogue en ligne ADI (https://events.adi-na.fr/content/les-solutions-rse).
 - Formation : marchés de formation triennaux 2024-2026 pour la Chambre de Métiers et de l'Artisanat et pour OCAPIAT–IFRIA.
 - Partenaires : CPC Nouvelle-Aquitaine, Maison des Professions Libérales, Fédération Cinov Nouvelle-Aquitaine, Agence LUCIE (plus de 20 consultants labellisés RSE). Membre d'ADI Nouvelle-Aquitaine.
+- Label : l'AEPC Nouvelle-Aquitaine est labellisée RSE LUCIE (label RSE des métiers du conseil).
 - Contact : ${SITE}/contact/ ; téléphone 06 10 50 10 77.
 
 ## Offres

@@ -3,7 +3,7 @@ Theme Name: AEPC Nouvelle-Aquitaine
 Theme URI: https://aepcna.fr
 Author: AEPC Nouvelle-Aquitaine
 Description: Thème bloc sur mesure de l'Association Économique des Professionnels du Conseil de Nouvelle-Aquitaine (charte UDF4). Contenu 100 % éditable dans l'éditeur de blocs.
-Version: 1.9.4
+Version: 1.9.5
 Requires at least: 6.6
 Requires PHP: 8.0
 License: GPL-2.0-or-later
@@ -975,6 +975,9 @@ footer.wp-block-template-part { margin: 0; }
 .section--sans-bas { padding-bottom: 0; }
 .encart-sombre--large.salon .wp-block-buttons { flex-direction: column; align-items: stretch; }
 @media (max-width: 1024px) { .encart-sombre--large.salon .wp-block-buttons { flex-direction: row; align-items: center; } }
+
+.badge.badge--obtenu { background: #2F7D5B; color: #FFFFFF; }
+.badge.badge--obtenu::before { content: '✓ '; }
 
 /* ---------- 4. En-tête : une ombre dès que la page défile ---------- */
 header.wp-block-template-part { transition: box-shadow 200ms ease; }
