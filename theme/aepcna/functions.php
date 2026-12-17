@@ -198,7 +198,7 @@ add_filter(
 				'description' => 'Parcours RSE en cohorte de 4 à 8 acteurs économiques : 6 jours de parcours consolidé et jusqu\'à 3 jours à la carte sur 6 mois, 25 consultants experts, neuf livrables jusqu\'au rapport RSE. Offre RSE référencée Néo Terra – Région Nouvelle-Aquitaine, portée par l\'AEPC NA avec la Fédération Cinov Nouvelle-Aquitaine.',
 				'provider'    => $orga,
 				'areaServed'  => $zone,
-				'audience'    => array( '@type' => 'BusinessAudience', 'audienceType' => 'PME' ),
+				'audience'    => array( '@type' => 'BusinessAudience', 'audienceType' => 'PME, entreprises artisanales, professions libérales et autres organisations' ),
 				'subjectOf'   => array(
 					array( '@type' => 'CreativeWork', 'name' => 'Catalogue des offres et labels RSE reconnus par la Région', 'url' => 'https://www.calameo.com/read/0060092718ce69b679e0c', 'publisher' => array( '@type' => 'GovernmentOrganization', 'name' => 'Région Nouvelle-Aquitaine' ) ),
 					array( '@type' => 'WebPage', 'name' => 'Un référencement régional pour structurer les démarches RSE', 'url' => 'https://entreprises.nouvelle-aquitaine.fr/actualites/un-referencement-regional-pour-structurer-les-demarches-rse' ),

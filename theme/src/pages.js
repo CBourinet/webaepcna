@@ -627,9 +627,9 @@ module.exports = function pages(BASE) {
   const actionnable = [
     g('bandeau-page', g('enveloppe', [
       p('fil-ariane', `<a href="${U('/')}">Accueil</a> › <a href="${U('/solutions/')}">Solutions</a> › RSE Actionnable`),
-      p('surtitre', 'Parcours PME · Offre RSE référencée Néo Terra'),
+      p('surtitre', 'Acteurs économiques · Offre RSE référencée Néo Terra'),
       t(1, 'bandeau-page__titre', 'Actionnable : apprenez à vous adapter aux changements.'),
-      p('chapeau', "Une cohorte d'entreprises, un parcours de neuf modules, des experts et des livrables concrets, jusqu'au rapport RSE de votre entreprise. Offre portée par l'AEPC Nouvelle-Aquitaine avec Cinov Nouvelle-Aquitaine, référencée Néo Terra par la Région. Un dispositif d'un an renouvelable."),
+      p('chapeau', "Actionnable est là pour vous aider à gagner en robustesse. Une cohorte d'acteurs économiques, un parcours de neuf modules, des experts et des livrables concrets, jusqu'au rapport RSE de votre organisation. Pour les PME, les entreprises artisanales, les professions libérales et toute organisation du territoire. Offre portée par l'AEPC Nouvelle-Aquitaine avec Cinov Nouvelle-Aquitaine, référencée Néo Terra par la Région. Un dispositif d'un an renouvelable."),
       bs('', [b('Contacter l’équipe Actionnable', ACTIONNABLE, 'bouton--sarcelle')]),
     ]), { tag: 'section' }),
 
@@ -644,7 +644,7 @@ module.exports = function pages(BASE) {
       g('', [
         p('surtitre', 'Rendez-vous · Salon NéoBusiness 2026'),
         t(3, 'encart-sombre__titre', 'Découvrez Actionnable au salon NéoBusiness, les 25 et 26 novembre 2026 à Bordeaux.'),
-        p('encart-sombre__texte', "L'AEPC Nouvelle-Aquitaine présente le parcours Actionnable au salon NéoBusiness, le salon inversé des achats responsables organisé par ADI Nouvelle-Aquitaine au Palais de la Bourse de Bordeaux. Sur place, l'équipe projet réalisera des <strong>diagnostics flash</strong> pour situer votre entreprise face à ses enjeux RSE."),
+        p('encart-sombre__texte', "L'AEPC Nouvelle-Aquitaine présente le parcours Actionnable au salon NéoBusiness, le salon inversé des achats responsables organisé par ADI Nouvelle-Aquitaine au Palais de la Bourse de Bordeaux. Sur place, l'équipe projet réalisera des <strong>diagnostics flash</strong> pour situer votre organisation face à ses enjeux RSE."),
       ]),
       bs('', [b('Le salon NéoBusiness', 'https://www.neobusiness-na.fr/', 'bouton--contour-blanc')]),
     ])), { tag: 'section', ancre: 'neobusiness' }),
@@ -652,7 +652,7 @@ module.exports = function pages(BASE) {
     g('section', g('enveloppe pile', [
       g('entete-section', [
         p('surtitre', 'Le contexte'),
-        t(2, 'titre-section', '« Nothing is certain, except change ». Ces sujets vont transformer votre entreprise.'),
+        t(2, 'titre-section', '« Nothing is certain, except change ». Ces sujets vont transformer votre organisation.'),
       ]),
       g('puces', ['IA', 'Vision', 'Démocratie', 'Santé', 'Climat', 'Alimentation', 'Politique', 'Impacts', 'Vivant', 'Économie', 'Eau', 'Tendance', 'Génération', 'Risques', 'Catastrophes', 'Image', 'Relations humaines'].map(x => p('puce', x))),
     ]), { tag: 'section' }),
@@ -661,13 +661,13 @@ module.exports = function pages(BASE) {
       g('entete-section', [
         p('surtitre', 'Solution n°1 · La cohorte'),
         t(2, 'titre-section', 'Une cohorte de participants pour développer votre réseau.'),
-        p('chapeau', "Objectif : développer le réseau des participants et favoriser l'intelligence collective. Développer l'ancrage territorial et l'ETI, favoriser la collaboration et les synergies entre les entreprises et les dirigeants."),
+        p('chapeau', "Objectif : développer le réseau des participants et favoriser l'intelligence collective. Développer l'ancrage territorial et l'ETI, favoriser la collaboration et les synergies entre les organisations et leurs dirigeants."),
       ]),
       g('grille-4', [
         miniCarte('4 à 8 acteurs économiques', 'dans chaque session'),
-        miniCarte('Animation sur site', 'chaque entreprise reçoit à son tour'),
-        miniCarte('Secteurs d’activités périphériques', 'et entreprises non concurrentes'),
-        miniCarte('Proximité géographique', 'des entreprises pas trop éloignées'),
+        miniCarte('Animation sur site', 'chaque organisation reçoit à son tour'),
+        miniCarte('Secteurs d’activités périphériques', 'et organisations non concurrentes'),
+        miniCarte('Proximité géographique', 'des organisations pas trop éloignées'),
       ]),
     ]), { tag: 'section' }),
 
@@ -688,7 +688,7 @@ module.exports = function pages(BASE) {
       g('entete-section', [t(3, 'competences__titre', 'De l’action au rapport RSE')]),
       g('grille-3', [
         modul(6, '1 jour', 'Innover avec ses parties prenantes', 'À la carte : impliquer ses parties prenantes pour transformer.'),
-        modul(7, '1 jour', 'Transformer les métiers de son entreprise', 'À la carte : SI, RH, commerce, achats, supply, performance industrielle, communication.'),
+        modul(7, '1 jour', 'Transformer les métiers de son organisation', 'À la carte : SI, RH, commerce, achats, supply, performance industrielle, communication.'),
         modul(8, '0,5 jour', 'Construction et pilotage des données', 'À la carte : tableau de bord global personnalisé.'),
         modul(9, '0,5 jour', 'Faire son rapport RSE', 'Avis extérieur : analyse du rapport RSE par un des chefs de projet, qui émet un avis extérieur.'),
       ]),
@@ -717,7 +717,7 @@ module.exports = function pages(BASE) {
         t(2, 'titre-section', 'Des livrables pour impulser le changement.'),
         p('chapeau', "Objectif : construire ou renforcer votre stratégie, définir un plan d'actions et créer un rapport RSE. À chaque module, construction du livrable et du rapport : stratégie, vision, mission, plan d'action. Communiquer sur des preuves concrètes vers ses parties prenantes internes (salariés, CSE…) et externes (clients, fournisseurs, banques…), se donner un cap et partager la vision, capter de nouveaux partenariats, investisseurs… Avis des experts tout au long du parcours, puis avis d'une évaluatrice RSE à la fin du programme."),
       ]),
-      g('entete-section', [t(3, 'competences__titre', 'Ce que votre entreprise construit')]),
+      g('entete-section', [t(3, 'competences__titre', 'Ce que votre organisation construit')]),
       g('grille-3', [
         livrable(1, 'Ses outils de dialogue et plan de communication + stratégie et plan d’actions'),
         livrable(2, 'Son plan d’actions par métier pour embarquer ses équipes'),
@@ -735,7 +735,7 @@ module.exports = function pages(BASE) {
       g('entete-section', [
         p('surtitre', 'Solution n°5 · Investir pour se transformer'),
         t(2, 'titre-section', 'Un coût accessible sur une durée optimale.'),
-        p('chapeau', 'Le coût par entreprise.'),
+        p('chapeau', 'Le coût par organisation.'),
       ]),
       g('grille-2 grille-2--cartes', [
         chiffre('icone-horloge', '2 227,50 € HT', "6 jours d'accompagnement collectif"),
