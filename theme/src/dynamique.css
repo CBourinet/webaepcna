@@ -200,6 +200,16 @@
 .badge.badge--obtenu { background: #2F7D5B; color: #FFFFFF; }
 .badge.badge--obtenu::before { content: '✓ '; }
 
+/* Équipe projet (photos) */
+.equipe-projet__titre { font-size: 22px; color: var(--blanc); }
+.membre { background: var(--blanc); border-radius: 14px; padding: 24px; display: flex; align-items: center; gap: 18px; }
+.membre .membre__photo { flex: none; width: 88px; height: 88px; margin: 0; }
+.membre .membre__photo img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 3px var(--ambre-pale); }
+.membre__corps { display: flex; flex-direction: column; gap: 4px; }
+.membre__role { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sarcelle); }
+.membre__nom { font-size: 20px; line-height: 1.25; color: var(--encre); margin: 0; }
+.membre__desc { font-size: 14px; line-height: 1.5; color: var(--texte); }
+
 /* ---------- 4. En-tête : une ombre dès que la page défile ---------- */
 header.wp-block-template-part { transition: box-shadow 200ms ease; }
 header.wp-block-template-part.est-defile { box-shadow: 0 10px 24px -18px rgba(11, 42, 71, .55); }

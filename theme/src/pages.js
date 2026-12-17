@@ -105,6 +105,12 @@ module.exports = function pages(BASE) {
       ]),
     ]), { tag: 'section' });
 
+  // Membre d'une équipe projet : portrait rond, rôle, nom, mission.
+  const membre = (photo, nom, role, desc) => g('membre', [
+    img(photo, `Portrait de ${nom}`, 'membre__photo', 'full'),
+    g('membre__corps', [p('membre__role', role), t(3, 'membre__nom', nom), p('membre__desc', desc)]),
+  ]);
+
   const S = require('./seo')(BASE, { carte, chiffre, CONTACT });
 
   const accueil = [
@@ -706,9 +712,11 @@ module.exports = function pages(BASE) {
         carte('Cinov Nouvelle-Aquitaine', '16 syndicats métiers, 14 fédérations régionales', 'dont 5 consultants experts ou bureaux d’études.'),
         carte('CPC Nouvelle-Aquitaine', 'En collaboration avec la CPC NA', 'En charge de la professionnalisation et de la déontologie des consultants.'),
       ]),
-      g('grille-2 grille-2--cartes', [
-        carte('L’équipe · 2 PMO', 'Audrey Vautrin', 'Responsable RSE et évaluatrice ICA en R.S.'),
-        carte('L’équipe · 2 PMO', 'Chef de projet', 'Spécialiste RSE et direction B.U.'),
+      g('entete-section', [t(3, 'equipe-projet__titre', 'L’équipe projet Actionnable')]),
+      g('grille-3 equipe-projet', [
+        membre('photo-audrey-vautrin', 'Audrey Vautrin', 'Cheffe de projet', 'Responsable RSE et évaluatrice ICA en R.S.'),
+        membre('photo-pascal-prevost', 'Pascal Prevost', 'PMO', 'Planning, livrables, reporting et suivi de la cohorte.'),
+        membre('photo-virginie-larroude', 'Virginie Larroudé', 'PMO', 'Planning, livrables, reporting et suivi de la cohorte.'),
       ]),
     ]), { tag: 'section' }),
 
