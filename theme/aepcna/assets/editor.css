@@ -15,3 +15,6 @@
 
 /* Pas d'en-tête collant dans le canevas. */
 header.wp-block-template-part { position: static; }
+
+/* Page Actionnable : le bouton fixe mobile reste à sa place dans l'éditeur. */
+.editor-styles-wrapper .act-mobile { position: static !important; display: flex !important; }

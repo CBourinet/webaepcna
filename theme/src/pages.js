@@ -1,5 +1,5 @@
 // Contenu des pages en blocs natifs, repris de la maquette validée.
-const { groupe: g, para: p, titre: t, image: img, bouton: b, boutons: bs, liste, shortcode } = require('./blocs');
+const { groupe: g, para: p, titre: t, image: img, bouton: b, boutons: bs, liste, shortcode, details } = require('./blocs');
 
 module.exports = function pages(BASE) {
   const U = chemin => `${BASE}${chemin}`;
@@ -626,158 +626,169 @@ module.exports = function pages(BASE) {
     ]), { tag: 'section' }),
   ].join('\n\n');
 
-  // ---------- Page dédiée : parcours RSE Actionnable (offre NéoTerr'actions, avec Cinov NA) ----------
+  // ---------- Page dédiée : parcours RSE Actionnable ----------
+  // Récit pour décideurs : une tension (créer de la valeur dans un monde incertain),
+  // quatre promesses, un parcours en trois actes, la cohorte, l'équipe, ce que l'on
+  // emporte, les preuves, l'investissement, puis le dernier appel (cohorte Impulse).
   const ACTIONNABLE = 'mailto:actionnable@aepcna.fr';
-  const modul = (num, duree, titre_, carte_) => carte(`Module ${num} · ${duree}`, titre_, carte_ || '&nbsp;');
-  const livrable = (num, texte) => miniCarte(`Livrable ${num}`, texte);
+  const promesse = (icone, titre_, question, texte) => g(`atout atout--bord a-icone a-icone--petite ${icone} promesse`, [
+    t(3, 'atout__titre', titre_), p('promesse__question', question), p('atout__texte', texte),
+  ]);
+  const acte = (num, nom, modules_, accroche, modules, options) => g('acte', [
+    p('acte__etiquette', `Acte ${num} · ${modules_}`),
+    t(3, 'acte__titre', nom),
+    p('acte__accroche', accroche),
+    liste('acte__modules', modules),
+    details('Les options à la carte', options, 'acte__options'),
+  ]);
+  const livrables = (titre_, items, variante) => g(`livrables-groupe${variante ? ' livrables-groupe--' + variante : ''}`, [
+    p('livrables-groupe__titre', titre_), liste('liste-coches', items),
+  ]);
+
   const actionnable = [
-    g('bandeau-page', g('enveloppe', [
-      p('fil-ariane', `<a href="${U('/')}">Accueil</a> › <a href="${U('/solutions/')}">Solutions</a> › RSE Actionnable`),
-      p('surtitre', 'Acteurs économiques · Offre RSE référencée Néo Terra'),
-      t(1, 'bandeau-page__titre', 'Actionnable : apprenez à vous adapter aux changements.'),
-      p('chapeau', "Actionnable est là pour vous aider à gagner en robustesse. Une cohorte d'acteurs économiques, un parcours de neuf modules, des experts et des livrables concrets, jusqu'au rapport RSE de votre organisation. Pour les PME, les entreprises artisanales, les professions libérales et toute organisation du territoire. Offre portée par l'AEPC Nouvelle-Aquitaine avec Cinov Nouvelle-Aquitaine, référencée Néo Terra par la Région. Un dispositif d'un an renouvelable."),
-      bs('', [b('Contacter l’équipe Actionnable', ACTIONNABLE, 'bouton--sarcelle')]),
+    // 1. Ouverture : la tension et la promesse
+    g('bandeau-page act-hero', g('enveloppe act-hero__grille', [
+      g('act-hero__texte', [
+        p('fil-ariane', `<a href="${U('/')}">Accueil</a> › <a href="${U('/solutions/')}">Solutions</a> › RSE Actionnable`),
+        p('surtitre', 'Parcours Actionnable · Offre RSE référencée Néo Terra'),
+        t(1, 'act-hero__titre', 'Comment continuer de créer de la valeur dans un monde incertain ?'),
+        p('act-hero__intro', "Actionnable aide les dirigeants à rendre leur modèle plus robuste, à trouver de nouveaux leviers de croissance et d'économies, et à faire de la RSE un atout qui rend leurs offres désirables. En 6 mois, au sein d'une cohorte de 4 à 8 dirigeants, avec un collectif d'experts."),
+        bs('act-hero__actions', [b('Échanger avec l’équipe', ACTIONNABLE, 'bouton--sarcelle'), b('Découvrir le parcours', '#parcours', 'bouton--contour-blanc')]),
+        p('act-hero__confiance', 'Référencé Néo Terra par la Région Nouvelle-Aquitaine · Porté avec Cinov Nouvelle-Aquitaine · AEPC labellisée RSE LUCIE'),
+      ]),
+      img('photo-stand-neobusiness', 'L’équipe projet Actionnable sur son stand au salon NéoBusiness 2026, à Bordeaux', 'act-hero__photo', 'large'),
     ]), { tag: 'section' }),
 
+    // 2. Les chiffres du kakémono
     g('chiffres', g('enveloppe grille-4', [
-      chiffre('icone-horloge', '6 jours', 'de parcours consolidé'),
-      chiffre('icone-etoile', '+3 jours', 'à la carte, pour le sur-mesure', true),
-      chiffre('icone-valide', '6 mois', 'un module toutes les 4 semaines'),
-      chiffre('icone-equipe', '25', 'consultants experts régionaux, AEPC et Cinov', true),
+      chiffre('icone-horloge', '6', 'jours pour déclencher la transformation'),
+      chiffre('icone-filieres', '9', 'modules pour une vision transversale', true),
+      chiffre('icone-equipe', '12', 'expertises métiers pour transformer vos services'),
+      chiffre('icone-cible', '1', 'objectif : travailler la robustesse', true),
     ]), { tag: 'section' }),
 
-    g('section section--sans-bas', g('enveloppe', g('encart-sombre encart-sombre--large salon', [
-      img('photo-stand-neobusiness', 'L’équipe AEPC Nouvelle-Aquitaine sur le stand Actionnable au salon NéoBusiness 2026, au Palais de la Bourse de Bordeaux', 'salon__photo', 'large'),
-      g('', [
-        p('surtitre', 'Rendez-vous · Salon NéoBusiness 2026'),
-        t(3, 'encart-sombre__titre', 'Actionnable était au salon NéoBusiness, les 25 et 26 novembre 2026 à Bordeaux.'),
-        p('encart-sombre__texte', "L'équipe AEPC Nouvelle-Aquitaine a présenté le parcours Actionnable au salon NéoBusiness, le salon inversé des achats responsables organisé par ADI Nouvelle-Aquitaine au Palais de la Bourse de Bordeaux, et y a réalisé des diagnostics flash. Merci à toutes les organisations venues à notre rencontre."),
+    // 3. Ce qui change pour vous : quatre promesses, chacune née d'une question de dirigeant
+    g('section section--blanc', g('enveloppe pile act', [
+      g('entete-section entete-section--large', [
+        p('surtitre', 'Pourquoi Actionnable'),
+        t(2, 'titre-section', 'Matières premières, IA, climat, attentes des clients : les règles du jeu changent.'),
+        p('chapeau', "Actionnable transforme ces incertitudes en décisions. Pour les PME, les entreprises artisanales, les professions libérales et toute organisation du territoire."),
       ]),
-      bs('', [b('Le salon NéoBusiness', 'https://www.neobusiness-na.fr/', 'bouton--contour-blanc')]),
-    ])), { tag: 'section', ancre: 'neobusiness' }),
-
-    g('section', g('enveloppe pile', [
-      g('entete-section', [
-        p('surtitre', 'Le contexte'),
-        t(2, 'titre-section', '« Nothing is certain, except change ». Ces sujets vont transformer votre organisation.'),
-      ]),
-      g('puces', ['IA', 'Vision', 'Démocratie', 'Santé', 'Climat', 'Alimentation', 'Politique', 'Impacts', 'Vivant', 'Économie', 'Eau', 'Tendance', 'Génération', 'Risques', 'Catastrophes', 'Image', 'Relations humaines'].map(x => p('puce', x))),
-    ]), { tag: 'section' }),
-
-    g('section section--blanc', g('enveloppe pile', [
-      g('entete-section', [
-        p('surtitre', 'Solution n°1 · La cohorte'),
-        t(2, 'titre-section', 'Une cohorte de participants pour développer votre réseau.'),
-        p('chapeau', "Objectif : développer le réseau des participants et favoriser l'intelligence collective. Développer l'ancrage territorial et l'ETI, favoriser la collaboration et les synergies entre les organisations et leurs dirigeants."),
-      ]),
-      g('grille-4', [
-        miniCarte('4 à 8 acteurs économiques', 'dans chaque session'),
-        miniCarte('Animation sur site', 'chaque organisation reçoit à son tour'),
-        miniCarte('Secteurs d’activités périphériques', 'et organisations non concurrentes'),
-        miniCarte('Proximité géographique', 'des organisations pas trop éloignées'),
+      g('grille-4 promesses', [
+        promesse('icone-bouclier', 'Gagner en robustesse', '« Que se passe-t-il si un client, un fournisseur ou une ressource clé vient à manquer ? »', 'Cartographier vos risques et vos dépendances, prioriser vos enjeux, sécuriser ce qui fait tenir votre activité.'),
+        promesse('icone-etoile', 'Trouver de nouvelles clés de croissance et d’économies', '« Et si vos contraintes devenaient des leviers ? »', 'Réinterroger votre modèle économique : économie de la fonctionnalité, économie circulaire, achats, nouveaux services.'),
+        promesse('icone-pousse', 'Rendre vos offres désirables', '« Vos clients, vos talents et vos financeurs attendent des preuves. »', 'Faire de votre engagement un argument : dialogue avec vos parties prenantes, communication, rapport RSE.'),
+        promesse('icone-filieres', 'Prendre de la hauteur', '« Et si l’on regardait votre organisation sous tous ses angles ? »', 'Un regard systémique et multidimensionnel, porté par des experts de plusieurs métiers : RSE, RH, SI, finance, performance industrielle, qualité, innovation.'),
       ]),
     ]), { tag: 'section' }),
 
-    g('section', g('enveloppe pile', [
+    // 4. Le parcours en trois actes
+    g('section', g('enveloppe pile act', [
+      g('entete-section entete-section--large', [
+        p('surtitre', 'Le parcours'),
+        t(2, 'titre-section', '6 mois, 9 modules, 3 actes.'),
+        p('chapeau', "Un parcours généraliste et du sur-mesure : 6 jours en collectif, jusqu'à 3 jours à la carte, un module toutes les 4 semaines. Chaque module fait avancer vos livrables."),
+      ]),
+      g('grille-3 actes', [
+        acte(1, 'Comprendre', 'modules 1 à 3', 'Lire les transformations qui touchent votre activité et mesurer vos impacts, vos risques et vos opportunités.',
+          ['<strong>1.</strong> Contexte <em>0,5 jour</em>', '<strong>2.</strong> Questions centrales et principes de la norme ISO 26000 <em>0,5 jour</em>', '<strong>3.</strong> Identifier ses impacts, risques et opportunités <em>1 jour</em>'],
+          ['Bilan et décarbonation, eau, biodiversité, 7 piliers.']),
+        acte(2, 'Choisir', 'modules 4 et 5', 'Prioriser ce qui compte vraiment et réinterroger votre modèle économique.',
+          ['<strong>4.</strong> Prioriser ses enjeux avec la double matérialité <em>0,5 jour</em>', '<strong>5.</strong> Modèle économique <em>0,5 jour</em>'],
+          ['Inclusion, RPPS, égalité femmes-hommes, discriminations.', 'Modèle d’affaires, économie circulaire.']),
+        acte(3, 'Transformer et prouver', 'modules 6 à 9', 'Embarquer vos parties prenantes et vos métiers, piloter, puis rendre compte.',
+          ['<strong>6.</strong> Innover avec ses parties prenantes <em>1 jour</em>', '<strong>7.</strong> Transformer les métiers de son organisation <em>1 jour</em>', '<strong>8.</strong> Construction et pilotage des données <em>0,5 jour</em>', '<strong>9.</strong> Faire son rapport RSE, avec un avis extérieur <em>0,5 jour</em>'],
+          ['Impliquer ses parties prenantes pour transformer.', 'SI, RH, commerce, achats, supply, performance industrielle, communication.', 'Tableau de bord global personnalisé.']),
+      ]),
+    ]), { tag: 'section', ancre: 'parcours' }),
+
+    // 5. La cohorte : le cœur humain du dispositif
+    g('section section--blanc', g('enveloppe grille-2 cohorte', [
       g('entete-section', [
-        p('surtitre', 'Solution n°2 · Le parcours'),
-        t(2, 'titre-section', 'Développer et prouver vos compétences.'),
-        p('chapeau', "Un parcours généraliste, avec du sur-mesure : 6 jours de parcours consolidé, 3 jours à la carte, sur 6 mois, à raison d'un module toutes les 4 semaines."),
+        p('surtitre', 'La cohorte'),
+        t(2, 'titre-section', 'Vous n’êtes pas seul face aux transformations.'),
+        p('chapeau', "4 à 8 dirigeants d'organisations non concurrentes, de secteurs voisins et proches géographiquement. Chacun accueille à son tour les autres dans son organisation : on apprend en voyant, on progresse en partageant."),
       ]),
-      g('entete-section', [t(3, 'competences__titre', 'De la compréhension aux enjeux')]),
-      g('grille-3', [
-        modul(1, '0,5 jour', 'Contexte'),
-        modul(2, '0,5 jour', 'Questions centrales et principes de la norme ISO 26000'),
-        modul(3, '1 jour', 'Identifier ses impacts, risques et opportunités', 'À la carte : bilan et décarbonation, eau, biodiversité, 7 piliers.'),
-        modul(4, '0,5 jour', 'Prioriser ses enjeux avec la double matérialité', 'À la carte : inclusion, RPPS, égalité femmes-hommes, discriminations.'),
-        modul(5, '0,5 jour', 'Modèle économique', 'À la carte : modèle d’affaires, économie circulaire.'),
-      ]),
-      g('entete-section', [t(3, 'competences__titre', 'De l’action au rapport RSE')]),
-      g('grille-3', [
-        modul(6, '1 jour', 'Innover avec ses parties prenantes', 'À la carte : impliquer ses parties prenantes pour transformer.'),
-        modul(7, '1 jour', 'Transformer les métiers de son organisation', 'À la carte : SI, RH, commerce, achats, supply, performance industrielle, communication.'),
-        modul(8, '0,5 jour', 'Construction et pilotage des données', 'À la carte : tableau de bord global personnalisé.'),
-        modul(9, '0,5 jour', 'Faire son rapport RSE', 'Avis extérieur : analyse du rapport RSE par un des chefs de projet, qui émet un avis extérieur.'),
+      g('grille-2 grille-2--cartes', [
+        miniCarte('4 à 8 organisations', 'par cohorte, pour un vrai temps d’échange'),
+        miniCarte('Chez vous, chez eux', 'une animation sur site, chaque organisation reçoit à son tour'),
+        miniCarte('Sans concurrence', 'des secteurs d’activités voisins et des organisations non concurrentes'),
+        miniCarte('Un réseau qui reste', 'des dirigeants proches de chez vous, et l’intelligence collective'),
       ]),
     ]), { tag: 'section' }),
 
-    g('section--sombre', g('enveloppe pile consultants', [
+    // 6. L'équipe : des visages et un collectif
+    g('section--sombre', g('enveloppe pile consultants act', [
       g('entete-section', [
-        p('surtitre', 'Solution n°3 · Les experts'),
-        t(2, 'titre-section', 'Collaborer avec des experts.'),
-        p('chapeau', 'Objectif : mutualiser des expertises et des connaissances au service de vos besoins.'),
+        p('surtitre', 'Votre équipe'),
+        t(2, 'titre-section', 'Une équipe projet à vos côtés, un collectif d’experts derrière elle.'),
+        p('chapeau', "25 consultants experts régionaux de l'AEPC Nouvelle-Aquitaine et de Cinov Nouvelle-Aquitaine, en collaboration avec la CPC Nouvelle-Aquitaine, garante de la professionnalisation et de la déontologie des consultants."),
       ]),
-      g('grille-3', [
-        carte('AEPC Nouvelle-Aquitaine', '25 consultants experts', 'régionaux, AEPC et Cinov, dans leurs thématiques d’intervention : RSE, HSE, RH, qualité, performance industrielle, modèle économique, économie de la fonctionnalité (EFC), commerce, achats, supply, S.I., bilan carbone, biodiversité, eau.'),
-        carte('Cinov Nouvelle-Aquitaine', '16 syndicats métiers, 14 fédérations régionales', 'dont 5 consultants experts ou bureaux d’études.'),
-        carte('CPC Nouvelle-Aquitaine', 'En collaboration avec la CPC NA', 'En charge de la professionnalisation et de la déontologie des consultants.'),
-      ]),
-      g('entete-section', [t(3, 'equipe-projet__titre', 'L’équipe projet Actionnable')]),
       g('grille-3 equipe-projet', [
         membre('photo-audrey-vautrin', 'Audrey Vautrin', 'Cheffe de projet', 'Responsable RSE et évaluatrice ICA en R.S.'),
         membre('photo-pascal-prevost', 'Pascal Prevost', 'PMO', 'Planning, livrables, reporting et suivi de la cohorte.'),
         membre('photo-virginie-larroude', 'Virginie Larroudé', 'PMO', 'Planning, livrables, reporting et suivi de la cohorte.'),
       ]),
+      g('puces', ['RSE', 'HSE', 'RH', 'Qualité', 'Performance industrielle', 'Modèle économique', 'Économie de la fonctionnalité', 'Commerce', 'Achats', 'Supply', 'Systèmes d’information', 'Bilan carbone', 'Biodiversité', 'Eau'].map(x => p('puce', x))),
     ]), { tag: 'section' }),
 
-    g('section section--blanc', g('enveloppe pile', [
-      g('entete-section', [
-        p('surtitre', 'Solution n°4 · Les livrables'),
-        t(2, 'titre-section', 'Des livrables pour impulser le changement.'),
-        p('chapeau', "Objectif : construire ou renforcer votre stratégie, définir un plan d'actions et créer un rapport RSE. À chaque module, construction du livrable et du rapport : stratégie, vision, mission, plan d'action. Communiquer sur des preuves concrètes vers ses parties prenantes internes (salariés, CSE…) et externes (clients, fournisseurs, banques…), se donner un cap et partager la vision, capter de nouveaux partenariats, investisseurs… Avis des experts tout au long du parcours, puis avis d'une évaluatrice RSE à la fin du programme."),
+    // 7. Ce que vous emportez
+    g('section section--blanc', g('enveloppe pile act', [
+      g('entete-section entete-section--large', [
+        p('surtitre', 'Ce que vous emportez'),
+        t(2, 'titre-section', 'Neuf livrables, et un rapport RSE qui fait foi.'),
+        p('chapeau', "Chaque module construit une pièce de votre stratégie. À la fin du parcours, votre rapport RSE est analysé par un chef de projet, qui émet un avis extérieur."),
       ]),
-      g('entete-section', [t(3, 'competences__titre', 'Ce que votre organisation construit')]),
-      g('grille-3', [
-        livrable(1, 'Ses outils de dialogue et plan de communication + stratégie et plan d’actions'),
-        livrable(2, 'Son plan d’actions par métier pour embarquer ses équipes'),
-        livrable(3, 'Son tableau de bord et plan de pilotage global et par métiers'),
-        livrable(4, 'Son questionnaire de compétences avant et après parcours'),
-        livrable(5, 'Ses atouts et points d’amélioration par rapport à la norme ISO 26000'),
-        livrable(6, 'Sa cartographie des parties prenantes et sa matrice impacts, risques et opportunités'),
-        livrable(7, 'Ses enjeux posés dans une matrice de double matérialité'),
-        livrable(8, 'Son business model Canvas durable + pistes EFC/EC'),
-        livrable(9, 'Son rapport RSE'),
+      g('grille-3 livrables', [
+        livrables('Voir clair', ['Vos atouts et points d’amélioration au regard de la norme ISO 26000', 'La cartographie de vos parties prenantes et votre matrice impacts, risques et opportunités', 'Vos enjeux posés dans une matrice de double matérialité', 'Un questionnaire de compétences avant et après le parcours']),
+        livrables('Agir et piloter', ['Votre stratégie, votre plan d’actions, vos outils de dialogue et votre plan de communication', 'Un plan d’actions par métier pour embarquer vos équipes', 'Votre tableau de bord et votre plan de pilotage, global et par métier', 'Votre business model Canvas durable et vos pistes d’économie de la fonctionnalité et d’économie circulaire']),
+        livrables('Prouver et valoriser', ['Votre rapport RSE', 'L’avis extérieur d’un chef de projet sur ce rapport', 'Des preuves concrètes à partager avec vos salariés, vos clients, vos fournisseurs et vos financeurs'], 'fort'),
       ]),
     ]), { tag: 'section' }),
 
-    g('section', g('enveloppe pile', [
-      g('entete-section', [
-        p('surtitre', 'Solution n°5 · Investir pour se transformer'),
-        t(2, 'titre-section', 'Un coût accessible sur une durée optimale.'),
-        p('chapeau', 'Le coût par organisation.'),
-      ]),
-      g('grille-2 grille-2--cartes', [
-        chiffre('icone-horloge', '2 227,50 € HT', "6 jours d'accompagnement collectif"),
-        chiffre('icone-etoile', '371,25 € HT', 'par module complémentaire à la carte', true),
-      ]),
-    ]), { tag: 'section' }),
-
-    g('section section--blanc', g('enveloppe pile', [
-      g('entete-section', [
-        p('surtitre', 'Reconnu par la Région Nouvelle-Aquitaine'),
-        t(2, 'titre-section', 'Une offre RSE référencée, consultable dans les catalogues officiels.'),
+    // 8. Les preuves
+    g('section', g('enveloppe pile act', [
+      g('entete-section entete-section--large', [
+        p('surtitre', 'Ils nous font confiance'),
+        t(2, 'titre-section', 'Une offre reconnue par la Région Nouvelle-Aquitaine.'),
         p('chapeau', "Actionnable figure dans le catalogue des offres et labels RSE reconnus par la Région Nouvelle-Aquitaine, et dans le catalogue en ligne des solutions RSE opéré par ADI Nouvelle-Aquitaine."),
       ]),
-      g('grille-3', [
-        carte('Région Nouvelle-Aquitaine', 'Catalogue des offres et labels RSE reconnus par la Région', '<a href="https://www.calameo.com/read/0060092718ce69b679e0c?page=1" target="_blank" rel="noreferrer noopener">Consulter le catalogue (version définitive) →</a>'),
+      g('grille-4', [
+        carte('Région Nouvelle-Aquitaine', 'Offre RSE référencée Néo Terra', '<a href="https://www.calameo.com/read/0060092718ce69b679e0c?page=1" target="_blank" rel="noreferrer noopener">Consulter le catalogue des offres et labels RSE →</a>'),
         carte('Portail des entreprises de Nouvelle-Aquitaine', 'Un référencement régional pour structurer les démarches RSE', '<a href="https://entreprises.nouvelle-aquitaine.fr/actualites/un-referencement-regional-pour-structurer-les-demarches-rse" target="_blank" rel="noreferrer noopener">Lire l’annonce de la Région →</a>'),
-        carte('ADI Nouvelle-Aquitaine', 'Les solutions RSE', '<a href="https://events.adi-na.fr/content/les-solutions-rse?secteur=toussecteurs&amp;page=1" target="_blank" rel="noreferrer noopener">Voir le catalogue en ligne opéré par ADI →</a>'),
+        carte('ADI Nouvelle-Aquitaine', 'Dans le catalogue des solutions RSE', '<a href="https://events.adi-na.fr/content/les-solutions-rse?secteur=toussecteurs&amp;page=1" target="_blank" rel="noreferrer noopener">Voir le catalogue en ligne →</a>'),
+        carte('Salon NéoBusiness · novembre 2026', 'Sélectionnés par ADI Nouvelle-Aquitaine', `Diagnostics flash et présentation d’Actionnable au Palais de la Bourse de Bordeaux. <a href="${U('/actualites/actionnable-salon-neobusiness-2026-bordeaux/')}">Lire l’article →</a>`),
+      ]),
+    ]), { tag: 'section', ancre: 'neobusiness' }),
+
+    // 9. L'investissement
+    g('section section--blanc', g('enveloppe grille-2 prix', [
+      g('entete-section', [
+        p('surtitre', 'Votre investissement'),
+        t(2, 'titre-section', 'Un investissement à la mesure de votre organisation.'),
+        p('chapeau', "Le coût par organisation, pour un dispositif d'un an renouvelable."),
+      ]),
+      g('prix__detail', [
+        chiffre('icone-horloge', '371,25 € HT', 'la journée d’accompagnement collectif'),
+        liste('liste-coches', ['<strong>2 227,50 € HT</strong> pour les 6 jours du parcours consolidé', '<strong>371,25 € HT</strong> par module complémentaire à la carte', 'Neuf livrables et l’avis extérieur sur votre rapport RSE inclus']),
       ]),
     ]), { tag: 'section' }),
 
-    S.sectionFaq('rse-actionnable', 'Actionnable : vos questions.'),
+    // 10. Questions puis dernier appel
+    S.sectionFaq('rse-actionnable', 'Vos questions sur Actionnable.', ''),
 
-    g('section', g('enveloppe', [
-      g('encart-sombre encart-sombre--large', [
-        g('', [
-          p('surtitre', 'Pour en savoir plus'),
-          t(3, 'encart-sombre__titre', 'Lancement de la cohorte « Impulse » le 12 janvier 2027.'),
-          p('', "Inscription suite à un échange téléphonique, pour bien comprendre vos besoins et vos enjeux et vous proposer le parcours qui vous correspond. Contact : Audrey Vautrin, <a href=\"tel:+33668013700\">06 68 01 37 00</a>, <a href=\"mailto:actionnable@aepcna.fr\">actionnable@aepcna.fr</a>."),
-          p('', 'Offre RSE référencée Néo Terra – Région Nouvelle-Aquitaine.'),
-        ]),
-        bs('', [b('Contacter l’équipe Actionnable', ACTIONNABLE, 'bouton--blanc')]),
+    g('section section--sans-haut', g('enveloppe', g('encart-sombre encart-sombre--large act-final', [
+      g('', [
+        p('surtitre', 'Cohorte « Impulse » · 12 janvier 2027'),
+        t(3, 'encart-sombre__titre', 'La prochaine cohorte démarre le 12 janvier 2027 : 4 à 8 organisations seulement.'),
+        p('encart-sombre__texte', "L'inscription se fait après un échange téléphonique avec l'équipe projet, pour comprendre vos enjeux et vous proposer le parcours adapté. Audrey Vautrin, cheffe de projet : <a href=\"tel:+33668013700\">06 68 01 37 00</a> · <a href=\"mailto:actionnable@aepcna.fr\">actionnable@aepcna.fr</a>."),
+        p('encart-sombre__note', 'Offre RSE référencée Néo Terra – Région Nouvelle-Aquitaine.'),
       ]),
-    ]), { tag: 'section' }),
+      bs('', [b('Échanger avec l’équipe', ACTIONNABLE, 'bouton--blanc'), b('Appeler Audrey Vautrin', 'tel:+33668013700', 'bouton--contour-blanc')]),
+    ])), { tag: 'section', ancre: 'contact-actionnable' }),
+
+    // Bouton qui reste visible sur mobile
+    bs('act-mobile', [b('Échanger avec l’équipe', ACTIONNABLE, 'bouton--sarcelle')]),
   ].join('\n\n');
 
   const liste_ = [
@@ -788,8 +799,8 @@ module.exports = function pages(BASE) {
     ...S.posts,
     { slug: 'solutions', seo_title: "Performance industrielle, RSE, stratégie et formation | AEPC NA", title: 'Nos solutions', content: solutions,
       description: "Exemples de projets menés par l'AEPC Nouvelle-Aquitaine pour des ETI, grands groupes, filières et acteurs publics, et parcours RSE Actionnable pour les PME." },
-    { slug: 'rse-actionnable', seo_title: "Parcours RSE pour PME en Nouvelle-Aquitaine : Actionnable | AEPC NA", title: 'RSE Actionnable', content: actionnable,
-      description: "Actionnable, le parcours RSE des PME de Nouvelle-Aquitaine : cohorte, 9 modules, 25 experts et rapport RSE. Offre AEPC NA et Cinov NA référencée Néo Terra." },
+    { slug: 'rse-actionnable', seo_title: "Actionnable : parcours RSE pour gagner en robustesse | AEPC NA", title: 'RSE Actionnable', content: actionnable,
+      description: "Actionnable, parcours RSE référencé Néo Terra pour les dirigeants de Nouvelle-Aquitaine : robustesse, nouvelles clés de croissance, offres désirables. Cohorte de 4 à 8, 6 mois." },
     { slug: 'adherer', seo_title: "Consultant indépendant : rejoindre l'AEPC Nouvelle-Aquitaine", title: "Rejoindre l'AEPC", content: adherer,
       description: "Consultant indépendant en Nouvelle-Aquitaine ? Rejoignez l'AEPC pour répondre ensemble aux appels d'offres dans un cadre juridique, technique et outillé." },
     { slug: 'mentions-legales', seo_title: "Mentions légales | AEPC Nouvelle-Aquitaine", title: 'Mentions légales', content: mentionsLegales,

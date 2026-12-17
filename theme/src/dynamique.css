@@ -210,6 +210,90 @@
 .membre__nom { font-size: 20px; line-height: 1.25; color: var(--encre); margin: 0; }
 .membre__desc { font-size: 14px; line-height: 1.5; color: var(--texte); }
 
+
+/* =====================================================================
+   Page Actionnable : récit pour décideurs. Le vert reprend le kakémono
+   Actionnable ; les CTA restent ceux du site (ambre).
+   ===================================================================== */
+:root { --act-vert: #6FAE3A; --act-vert-fonce: #3F7A22; --act-vert-pale: #EEF6E6; }
+
+/* Ouverture : texte + photo réelle de l'équipe */
+.bandeau-page.act-hero::after { display: none; }
+.act-hero .act-hero__grille { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 56px; align-items: center; padding-top: 56px; padding-bottom: 72px; }
+.act-hero__texte { display: flex; flex-direction: column; gap: 16px; }
+.act-hero__titre { font-size: 50px; line-height: 1.08; color: var(--blanc); max-width: 760px; }
+.act-hero__intro { font-size: 19px; line-height: 1.6; color: var(--sur-sombre); max-width: 660px; }
+.act-hero__actions { margin-top: 8px; }
+.act-hero__confiance { margin-top: 8px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .18); font-size: 14px; line-height: 1.6; color: var(--cyan-pale); max-width: 660px; }
+.act-hero .act-hero__photo { margin: 0; justify-self: end; width: 100%; max-width: 380px; position: relative; }
+.act-hero .act-hero__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 18px; display: block; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+.act-hero .act-hero__photo::before { content: ''; position: absolute; inset: auto -18px -18px auto; width: 120px; height: 120px; border-radius: 50%; background: var(--act-vert); opacity: .9; z-index: -1; }
+.act-hero .act-hero__photo { z-index: 0; }
+
+.act { gap: 48px; }
+
+/* Quatre promesses */
+.promesse__question { font-size: 16px; line-height: 1.5; font-weight: 600; font-style: italic; color: var(--act-vert-fonce); }
+.promesses .atout { height: 100%; }
+
+/* Parcours en trois actes */
+.actes { align-items: stretch; }
+.acte { background: var(--blanc); border: 1px solid var(--ligne); border-top: 5px solid var(--act-vert); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.acte__etiquette { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--act-vert-fonce); }
+.acte__titre { font-size: 28px; line-height: 1.15; color: var(--encre); }
+.acte__accroche { font-size: 15px; line-height: 1.6; color: var(--texte); }
+.acte__modules { list-style: none; margin: 4px 0 0; padding: 0; }
+.acte__modules li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; column-gap: 8px; text-align: left; padding: 10px 0; border-top: 1px solid var(--ligne); font-size: 15px; line-height: 1.45; color: var(--encre); }
+.acte__modules li strong { color: var(--act-vert-fonce); }
+.acte__modules li em { flex: none; font-style: normal; font-size: 13px; color: var(--texte-doux); white-space: nowrap; }
+.wp-block-details.acte__options { margin-top: auto; border: 1px dashed var(--ligne-forte); border-radius: 10px; padding: 12px 16px; background: var(--act-vert-pale); }
+.acte__options summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--act-vert-fonce); }
+.acte__options p { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--texte); }
+.acte__options::details-content { block-size: 0; overflow: hidden; transition: block-size 260ms var(--ease-out), content-visibility 260ms allow-discrete; }
+.acte__options[open]::details-content { block-size: auto; }
+
+/* Cohorte */
+.cohorte { gap: 56px; align-items: center; }
+
+/* Équipe sur fond sombre : expertises lisibles */
+.section--sombre .puce { color: var(--sur-sombre); }
+.section--sombre .puce::before { background: var(--act-vert); }
+
+/* Ce que vous emportez */
+.livrables { align-items: stretch; }
+.livrables-groupe { border: 1px solid var(--ligne); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px; background: var(--blanc); }
+.livrables-groupe__titre { font-size: 20px; font-weight: 800; color: var(--encre); }
+.livrables-groupe--fort { background: var(--degrade); border-color: transparent; }
+.livrables-groupe--fort .livrables-groupe__titre { color: var(--ambre); }
+.livrables-groupe--fort .liste-coches li { color: var(--sur-sombre); }
+
+/* Investissement */
+.prix { gap: 56px; align-items: center; }
+.prix__detail { display: flex; flex-direction: column; gap: 24px; }
+.prix__detail .chiffre { border: 2px solid var(--ambre); }
+
+/* Dernier appel */
+.encart-sombre__note { font-size: 13px; color: var(--cyan-pale); }
+.encart-sombre__texte a { color: var(--blanc); font-weight: 700; }
+.encart-sombre--large.act-final .wp-block-buttons { flex-direction: column; align-items: stretch; }
+
+/* Bouton fixe sur mobile */
+.act-mobile { display: none; }
+@media (max-width: 1024px) {
+  .act-hero .act-hero__grille, .cohorte, .prix { grid-template-columns: 1fr; gap: 36px; }
+  .act-hero .act-hero__photo { justify-self: start; max-width: 320px; }
+  .encart-sombre--large.act-final .wp-block-buttons { flex-direction: row; align-items: center; }
+}
+@media (max-width: 640px) {
+  .act-hero__titre { font-size: 34px; }
+  .act-hero__intro { font-size: 17px; }
+  .act-hero .act-hero__photo { max-width: 240px; }
+  .act-mobile { display: flex; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; margin: 0; }
+  .act-mobile .wp-block-button { flex: 1; }
+  .act-mobile .wp-block-button__link { width: 100%; justify-content: center; box-shadow: 0 12px 28px -10px rgba(11, 42, 71, .55); }
+  .page-rse-actionnable footer.wp-block-template-part { padding-bottom: 80px; }
+}
+
 /* ---------- 4. En-tête : une ombre dès que la page défile ---------- */
 header.wp-block-template-part { transition: box-shadow 200ms ease; }
 header.wp-block-template-part.est-defile { box-shadow: 0 10px 24px -18px rgba(11, 42, 71, .55); }
