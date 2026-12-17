@@ -659,6 +659,23 @@ module.exports = function pages(BASE) {
       img('photo-stand-neobusiness', 'L’équipe projet Actionnable sur son stand au salon NéoBusiness 2026, à Bordeaux', 'act-hero__photo', 'large'),
     ]), { tag: 'section' }),
 
+    // 1 bis. Qui porte et qui reconnaît le dispositif : les logos, comme sur le kakémono
+    g('act-logos', g('enveloppe act-logos__rang', [
+      g('act-logos__groupe', [
+        p('act-logos__libelle', 'Un parcours proposé par'),
+        g('act-logos__images', [
+          img('logo-aepc-na', 'AEPC Nouvelle-Aquitaine', 'act-logo', 'full'),
+          img('logo-cinov-na', 'Fédération Cinov Nouvelle-Aquitaine', 'act-logo act-logo--cinov', 'full', 'https://www.cinov.fr/regions/nouvelle-aquitaine'),
+        ]),
+      ]),
+      g('act-logos__groupe act-logos__groupe--region', [
+        p('act-logos__libelle', 'Offre RSE référencée Néo Terra par'),
+        g('act-logos__images', [
+          img('logo-region-na', 'Région Nouvelle-Aquitaine', 'act-logo act-logo--region', 'full', 'https://entreprises.nouvelle-aquitaine.fr/actualites/un-referencement-regional-pour-structurer-les-demarches-rse'),
+        ]),
+      ]),
+    ]), { tag: 'section' }),
+
     // 2. Les chiffres du kakémono
     g('chiffres', g('enveloppe grille-4', [
       chiffre('icone-horloge', '6', 'jours pour déclencher la transformation'),
@@ -752,6 +769,11 @@ module.exports = function pages(BASE) {
         p('surtitre', 'Ils nous font confiance'),
         t(2, 'titre-section', 'Une offre reconnue par la Région Nouvelle-Aquitaine.'),
         p('chapeau', "Actionnable figure dans le catalogue des offres et labels RSE reconnus par la Région Nouvelle-Aquitaine, et dans le catalogue en ligne des solutions RSE opéré par ADI Nouvelle-Aquitaine."),
+      ]),
+      g('grille-3 act-preuves-logos', [
+        img('logo-region-na', 'Région Nouvelle-Aquitaine', 'logo-tuile logo-tuile--basse', 'full', 'https://entreprises.nouvelle-aquitaine.fr/actualites/un-referencement-regional-pour-structurer-les-demarches-rse'),
+        img('logo-cinov-na', 'Fédération Cinov Nouvelle-Aquitaine', 'logo-tuile logo-tuile--basse', 'full', 'https://www.cinov.fr/regions/nouvelle-aquitaine'),
+        img('logo-adi-na', 'ADI Nouvelle-Aquitaine', 'logo-tuile logo-tuile--basse', 'full', 'https://www.adi-na.fr/'),
       ]),
       g('grille-4', [
         carte('Région Nouvelle-Aquitaine', 'Offre RSE référencée Néo Terra', '<a href="https://www.calameo.com/read/0060092718ce69b679e0c?page=1" target="_blank" rel="noreferrer noopener">Consulter le catalogue des offres et labels RSE →</a>'),

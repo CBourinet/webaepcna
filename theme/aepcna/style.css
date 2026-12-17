@@ -1059,6 +1059,19 @@ footer.wp-block-template-part { margin: 0; }
 .encart-sombre__texte a { color: var(--blanc); font-weight: 700; }
 .encart-sombre--large.act-final .wp-block-buttons { flex-direction: column; align-items: stretch; }
 
+/* Bandeau des logos : qui porte et qui reconnaît le dispositif */
+.act-logos { background: var(--blanc); border-bottom: 1px solid var(--ligne); }
+.act-logos .act-logos__rang { display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 28px; }
+.act-logos__groupe { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.act-logos__groupe--region { padding-left: 40px; border-left: 1px solid var(--ligne); }
+.act-logos__libelle { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--texte-doux); max-width: 170px; line-height: 1.4; }
+.act-logos__images { display: flex; align-items: center; gap: 28px; }
+.act-logos .act-logo { margin: 0; }
+.act-logos .act-logo img { height: 56px; width: auto; display: block; }
+.act-logos .act-logo--cinov img { height: 52px; }
+.act-logos .act-logo--region img { height: 72px; }
+.act-preuves-logos { gap: 20px; }
+
 /* Bouton fixe sur mobile */
 .act-mobile { display: none; }
 @media (max-width: 1024px) {
@@ -1067,6 +1080,9 @@ footer.wp-block-template-part { margin: 0; }
   .encart-sombre--large.act-final .wp-block-buttons { flex-direction: row; align-items: center; }
 }
 @media (max-width: 640px) {
+  .act-logos__groupe--region { padding-left: 0; border-left: 0; }
+  .act-logos .act-logo img { height: 44px; }
+  .act-logos .act-logo--region img { height: 58px; }
   .act-hero__titre { font-size: 34px; }
   .act-hero__intro { font-size: 17px; }
   .act-hero .act-hero__photo { max-width: 240px; }
