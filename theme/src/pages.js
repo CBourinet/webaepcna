@@ -696,7 +696,7 @@ module.exports = function pages(BASE) {
     g('section section--blanc', g('enveloppe pile act act-illu act-illu--antifragile', [
       g('entete-section entete-section--large', [
         p('surtitre', 'Pourquoi Actionnable'),
-        t(2, 'titre-section', 'Les règles du jeu changent. Votre organisation peut en sortir plus forte.'),
+        t(2, 'titre-section', 'Les règles du jeu changent.<br>Votre organisation peut en sortir plus forte.'),
         p('chapeau', "Matières premières, IA, climat, attentes des clients : Actionnable transforme ces incertitudes en décisions. Pour les PME, les entreprises artisanales, les professions libérales et toute organisation du territoire."),
       ]),
       g('grille-4 promesses', [
