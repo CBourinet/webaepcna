@@ -641,10 +641,11 @@ module.exports = function pages(BASE) {
     ]), { tag: 'section' }),
 
     g('section section--sans-bas', g('enveloppe', g('encart-sombre encart-sombre--large salon', [
+      img('photo-stand-neobusiness', 'L’équipe AEPC Nouvelle-Aquitaine sur le stand Actionnable au salon NéoBusiness 2026, au Palais de la Bourse de Bordeaux', 'salon__photo', 'large'),
       g('', [
         p('surtitre', 'Rendez-vous · Salon NéoBusiness 2026'),
-        t(3, 'encart-sombre__titre', 'Découvrez Actionnable au salon NéoBusiness, les 25 et 26 novembre 2026 à Bordeaux.'),
-        p('encart-sombre__texte', "L'AEPC Nouvelle-Aquitaine présente le parcours Actionnable au salon NéoBusiness, le salon inversé des achats responsables organisé par ADI Nouvelle-Aquitaine au Palais de la Bourse de Bordeaux. Sur place, l'équipe projet réalisera des <strong>diagnostics flash</strong> pour situer votre organisation face à ses enjeux RSE."),
+        t(3, 'encart-sombre__titre', 'Actionnable était au salon NéoBusiness, les 25 et 26 novembre 2026 à Bordeaux.'),
+        p('encart-sombre__texte', "L'équipe AEPC Nouvelle-Aquitaine a présenté le parcours Actionnable au salon NéoBusiness, le salon inversé des achats responsables organisé par ADI Nouvelle-Aquitaine au Palais de la Bourse de Bordeaux, et y a réalisé des diagnostics flash. Merci à toutes les organisations venues à notre rencontre."),
       ]),
       bs('', [b('Le salon NéoBusiness', 'https://www.neobusiness-na.fr/', 'bouton--contour-blanc')]),
     ])), { tag: 'section', ancre: 'neobusiness' }),
