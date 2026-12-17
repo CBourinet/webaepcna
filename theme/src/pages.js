@@ -656,6 +656,7 @@ module.exports = function pages(BASE) {
         p('act-hero__intro', "Actionnable aide les dirigeants à rendre leur modèle robuste, et même antifragile : capable de sortir plus fort des chocs. De nouveaux leviers de croissance et d'économies, une RSE qui rend vos offres désirables : en 6 mois, au sein d'une cohorte de 4 à 8 dirigeants, avec un collectif d'experts."),
         bs('act-hero__actions', [b('Échanger avec l’équipe', ACTIONNABLE, 'bouton--sarcelle'), b('Découvrir le parcours', '#parcours', 'bouton--contour-blanc')]),
         p('act-hero__confiance', 'Référencé Néo Terra par la Région Nouvelle-Aquitaine · Porté avec Cinov Nouvelle-Aquitaine · AEPC labellisée RSE LUCIE'),
+        p('act-hero__territoires', 'Vous êtes une intercommunalité ou une agglomération ? <a href="#territoires">Actionnable pour votre territoire →</a>'),
       ]),
       img('photo-stand-neobusiness', 'L’équipe projet Actionnable sur son stand au salon NéoBusiness 2026, à Bordeaux', 'act-hero__photo', 'large'),
     ]), { tag: 'section' }),
@@ -783,6 +784,21 @@ module.exports = function pages(BASE) {
         carte('Salon NéoBusiness · novembre 2026', 'Sélectionnés par ADI Nouvelle-Aquitaine', `Diagnostics flash et présentation d’Actionnable au Palais de la Bourse de Bordeaux. <a href="${U('/actualites/actionnable-salon-neobusiness-2026-bordeaux/')}">Lire l’article →</a>`),
       ]),
     ]), { tag: 'section', ancre: 'neobusiness' }),
+
+    // 8 bis. Pour les territoires : intercommunalités, agglomérations, développement économique
+    g('section act-territoires', g('enveloppe pile act act-illu act-illu--territoire', [
+      g('entete-section entete-section--large', [
+        p('surtitre', 'Collectivités et territoires'),
+        t(2, 'titre-section', 'Intercommunalités, agglomérations\u00a0: faites d’Actionnable un levier pour votre territoire.'),
+        p('chapeau', "Directions générales des services, services de développement économique : Actionnable vous permet d'animer votre territoire et d'accompagner vos chefs d'entreprise avec un programme clé en main."),
+      ]),
+      g('grille-3', [
+        carte('Un temps fort', 'Animer un événement sur votre territoire', "Nous animons avec vous un événement pour montrer aux dirigeants qu'adapter son modèle, c'est aussi mieux jouer avec son écosystème le plus proche : économie circulaire, économie de proximité, chaînes de valeur locales plus adaptables."),
+        carte('Clé en main', 'Bâtir une ou plusieurs cohortes', "Nous constituons avec vos services une ou plusieurs cohortes de 4 à 8 entreprises de votre territoire, puis nous en assurons l'animation avec notre équipe projet et nos experts."),
+        carte('Écologie industrielle', 'Une brique de votre stratégie territoriale', "Actionnable s'inscrit dans votre démarche d'écologie industrielle et territoriale : coopérations entre entreprises voisines, synergies locales, chaînes de valeur de proximité."),
+      ]),
+      bs('', [b('Bâtir une cohorte sur votre territoire', 'mailto:actionnable@aepcna.fr?subject=Actionnable%20%E2%80%93%20une%20cohorte%20sur%20notre%20territoire', 'bouton--sarcelle'), b('Appeler Audrey Vautrin', 'tel:+33668013700', 'bouton--contour')]),
+    ]), { tag: 'section', ancre: 'territoires' }),
 
     // 9. L'investissement
     g('section section--blanc', g('enveloppe grille-2 prix', [

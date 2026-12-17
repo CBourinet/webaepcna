@@ -5,7 +5,7 @@ const path = require('path');
 const { groupe: g, para: p, bouton: b, boutons: bs } = require('./blocs');
 
 const BASE = process.argv[2] ?? '/site';
-const VERSION = '2.0.1';
+const VERSION = '2.0.2';
 const RACINE = path.join(__dirname, '..');
 const THEME = path.join(RACINE, 'aepcna');
 const U = chemin => `${BASE}${chemin}`;
@@ -109,6 +109,15 @@ const ACT_ILLUS = {
     const jalons = pts.slice(0, 8).map(([x, y], i) => `<circle cx='${x}' cy='${y}' r='7' fill='#FFFFFF' stroke='${i < 3 ? VERT : MARINE}' stroke-opacity='${i < 3 ? 1 : 0.6}' stroke-width='3'/>`).join('');
     const [fx, fy] = pts[8];
     return svgIllu(`<path d='${chemin}' stroke='${VERT}' stroke-width='3' stroke-dasharray='1 9'/>${jalons}<rect x='${fx - 6}' y='${fy - 64}' width='58' height='74' rx='7' fill='#FFFFFF' stroke='${MARINE}' stroke-opacity='.85' stroke-width='3'/><path d='M${fx + 6} ${fy - 44}h34M${fx + 6} ${fy - 31}h34M${fx + 6} ${fy - 18}h22' stroke='${MARINE}' stroke-opacity='.5' stroke-width='3'/><circle cx='${fx + 50}' cy='${fy + 6}' r='16' fill='${AMBRE}'/><path d='M${fx + 43} ${fy + 6}l5 5 9-10' stroke='#0B2A47' stroke-width='3'/>`);
+  })(),
+  // Le territoire : des entreprises voisines reliées par une boucle d'économie circulaire.
+  territoire: (() => {
+    const cx = 230, cy = 160, R = 108, n = 6;
+    const pts = Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n + 0.3; return [r1(cx + R * Math.cos(a)), r1(cy + R * Math.sin(a))]; });
+    const liens = [[0, 2], [1, 4], [3, 5]].map(([a, b]) => `<line x1='${pts[a][0]}' y1='${pts[a][1]}' x2='${pts[b][0]}' y2='${pts[b][1]}' stroke='${MARINE}' stroke-opacity='.25' stroke-width='2'/>`).join('');
+    const noeuds = pts.map(([x, y], i) => `<rect x='${x - 13}' y='${y - 11}' width='26' height='22' rx='4' fill='#FFFFFF' stroke='${i % 2 ? MARINE : VERT}' stroke-opacity='.85' stroke-width='3'/>`).join('');
+    const fleches = [0.9, 2.95, 5.0].map(a => { const x = r1(cx + R * Math.cos(a)), y = r1(cy + R * Math.sin(a)); const dx = -Math.sin(a), dy = Math.cos(a); return `<path d='M${r1(x - 9 * dx - 7 * Math.cos(a))} ${r1(y - 9 * dy - 7 * Math.sin(a))}L${x} ${y}L${r1(x - 9 * dx + 7 * Math.cos(a))} ${r1(y - 9 * dy + 7 * Math.sin(a))}' stroke='${VERT}' stroke-width='3.5'/>`; }).join('');
+    return svgIllu(`<circle cx='${cx}' cy='${cy}' r='${R}' stroke='${VERT}' stroke-width='3.5' stroke-dasharray='3 9'/>${fleches}${liens}${noeuds}<path d='M${cx} ${cy + 34}c-17-21-26-34-26-46a26 26 0 0152 0c0 12-9 25-26 46z' fill='#FFFFFF' stroke='${MARINE}' stroke-width='3.5'/><circle cx='${cx}' cy='${cy - 12}' r='9' fill='${AMBRE}'/>`);
   })(),
 };
 
@@ -334,7 +343,7 @@ Faits clés :
 - Siège : 51-53 boulevard du Président Wilson, 33000 Bordeaux. Intervention dans les douze départements de Nouvelle-Aquitaine.
 - Président : Charles Bourinet, consultant, membre de l'Institut Lean France.
 - Usine du Futur 4 (Région Nouvelle-Aquitaine) : l'AEPC NA anime le dispositif ; lauréate en 2024, confiance renouvelée pour 2026-2027 ; plus de 150 entreprises industrielles accompagnées par une trentaine d'experts ; équipe labellisée Aero Excellence pour l'aéronautique.
-- Actionnable : parcours RSE pour les acteurs économiques (PME, entreprises artisanales, professions libérales, toute organisation) pour gagner en robustesse, offre RSE référencée Néo Terra par la Région Nouvelle-Aquitaine, porté avec la Fédération Cinov Nouvelle-Aquitaine ; cohorte de 4 à 8 acteurs économiques, 6 jours + 3 jours à la carte sur 6 mois, 25 experts, rapport RSE en fin de parcours ; 2 227,50 € HT par entreprise ; prochaine cohorte « Impulse » le 12 janvier 2027. Référencement : catalogue des offres et labels RSE reconnus par la Région (https://www.calameo.com/read/0060092718ce69b679e0c), annonce régionale (https://entreprises.nouvelle-aquitaine.fr/actualites/un-referencement-regional-pour-structurer-les-demarches-rse), catalogue en ligne ADI (https://events.adi-na.fr/content/les-solutions-rse).
+- Actionnable : parcours RSE pour les acteurs économiques (PME, entreprises artisanales, professions libérales, toute organisation) pour gagner en robustesse, offre RSE référencée Néo Terra par la Région Nouvelle-Aquitaine, porté avec la Fédération Cinov Nouvelle-Aquitaine ; cohorte de 4 à 8 acteurs économiques, 6 jours + 3 jours à la carte sur 6 mois, 25 experts, rapport RSE en fin de parcours ; 2 227,50 € HT par entreprise ; prochaine cohorte « Impulse » le 12 janvier 2027. Pour les territoires : les intercommunalités, agglomérations et services de développement économique peuvent faire bâtir une ou plusieurs cohortes sur leur territoire et faire animer un événement (économie circulaire, économie de proximité, chaînes de valeur locales), en brique de leur démarche d'écologie industrielle et territoriale. Référencement : catalogue des offres et labels RSE reconnus par la Région (https://www.calameo.com/read/0060092718ce69b679e0c), annonce régionale (https://entreprises.nouvelle-aquitaine.fr/actualites/un-referencement-regional-pour-structurer-les-demarches-rse), catalogue en ligne ADI (https://events.adi-na.fr/content/les-solutions-rse).
 - Formation : marchés de formation triennaux 2024-2026 pour la Chambre de Métiers et de l'Artisanat et pour OCAPIAT–IFRIA.
 - Partenaires : CPC Nouvelle-Aquitaine, Maison des Professions Libérales, Fédération Cinov Nouvelle-Aquitaine, Agence LUCIE (plus de 20 consultants labellisés RSE). Membre d'ADI Nouvelle-Aquitaine.
 - Label : l'AEPC Nouvelle-Aquitaine est labellisée RSE LUCIE (label RSE des métiers du conseil).

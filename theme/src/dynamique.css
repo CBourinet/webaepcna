@@ -304,6 +304,12 @@
 .acte::after { content: ''; position: absolute; top: -27px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--act-vert); box-shadow: 0 0 0 5px var(--act-vert-pale); }
 .act-final::before { display: none; }
 
+/* Pour les territoires : un fond vert pâle signale le changement de public */
+.act-territoires { background: var(--act-vert-pale); }
+.act-territoires .carte { border-color: #D3E6C2; }
+.act-hero__territoires { font-size: 15px; color: var(--sur-sombre); }
+.act-hero__territoires a { color: var(--blanc); font-weight: 700; text-underline-offset: 3px; }
+
 /* Bouton fixe sur mobile */
 .act-mobile { display: none; }
 @media (max-width: 1024px) {
