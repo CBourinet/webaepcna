@@ -664,7 +664,7 @@ module.exports = function pages(BASE) {
         p('chapeau', "Objectif : développer le réseau des participants et favoriser l'intelligence collective. Développer l'ancrage territorial et l'ETI, favoriser la collaboration et les synergies entre les entreprises et les dirigeants."),
       ]),
       g('grille-4', [
-        miniCarte('3 à 8 entreprises', 'dans chaque session'),
+        miniCarte('4 à 8 acteurs économiques', 'dans chaque session'),
         miniCarte('Animation sur site', 'chaque entreprise reçoit à son tour'),
         miniCarte('Secteurs d’activités périphériques', 'et entreprises non concurrentes'),
         miniCarte('Proximité géographique', 'des entreprises pas trop éloignées'),

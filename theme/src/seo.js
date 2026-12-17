@@ -116,7 +116,7 @@ module.exports = function seo(BASE, { carte, chiffre, CONTACT }) {
       p('', "L'offre est née de l'initiative de Pierre Proietti et d'Audrey Vautrin, qui ont construit un parcours modulaire pour accompagner les entreprises néo-aquitaines dans les enjeux auxquels elles font face. Pour la déployer, l'AEPC s'est entourée d'acteurs locaux aux valeurs similaires et aux compétences complémentaires, à commencer par la Fédération Cinov Nouvelle-Aquitaine."),
       t(2, '', 'Le parcours en bref'),
       liste('', [
-        'Une cohorte de 3 à 8 entreprises non concurrentes, avec une animation sur site chez chacune à tour de rôle.',
+        'Une cohorte de 4 à 8 acteurs économiques non concurrents, avec une animation sur site chez chacune à tour de rôle.',
         '6 jours de parcours consolidé et jusqu’à 3 jours à la carte, sur 6 mois.',
         '25 consultants experts régionaux, AEPC et Cinov : RSE, HSE, RH, qualité, performance industrielle, modèle économique, bilan carbone, biodiversité…',
         'Neuf livrables, jusqu’au rapport RSE de l’entreprise, avec un avis extérieur en fin de parcours.',
@@ -171,7 +171,7 @@ module.exports = function seo(BASE, { carte, chiffre, CONTACT }) {
       p('', "Sur le salon, l'équipe projet Actionnable réalisera des <strong>diagnostics flash</strong> : un échange court pour situer votre entreprise face à ses enjeux RSE et identifier les premières pistes d'action. Pour réserver votre créneau, écrivez à <a href=\"mailto:actionnable@aepcna.fr\">actionnable@aepcna.fr</a>."),
       t(2, '', 'Actionnable en bref'),
       liste('', [
-        'Un parcours RSE pour les PME, en cohorte de 3 à 8 entreprises non concurrentes.',
+        'Un parcours RSE pour les PME, en cohorte de 4 à 8 acteurs économiques non concurrents.',
         '6 jours de parcours consolidé et jusqu’à 3 jours à la carte, sur 6 mois, avec 25 consultants experts régionaux AEPC et Cinov.',
         'Neuf livrables, jusqu’au rapport RSE de l’entreprise.',
         'Offre RSE référencée Néo Terra par la Région Nouvelle-Aquitaine ; prochaine cohorte « Impulse » le 12 janvier 2027.',
