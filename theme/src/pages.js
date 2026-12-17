@@ -797,7 +797,7 @@ module.exports = function pages(BASE) {
         carte('Clé en main', 'Bâtir une ou plusieurs cohortes', "Nous constituons avec vos services une ou plusieurs cohortes de 4 à 8 entreprises de votre territoire, puis nous en assurons l'animation avec notre équipe projet et nos experts."),
         carte('Écologie industrielle', 'Une brique de votre stratégie territoriale', "Actionnable s'inscrit dans votre démarche d'écologie industrielle et territoriale : coopérations entre entreprises voisines, synergies locales, chaînes de valeur de proximité."),
       ]),
-      bs('', [b('Bâtir une cohorte sur votre territoire', 'mailto:actionnable@aepcna.fr?subject=Actionnable%20%E2%80%93%20une%20cohorte%20sur%20notre%20territoire', 'bouton--sarcelle'), b('Appeler Audrey Vautrin', 'tel:+33668013700', 'bouton--contour')]),
+      bs('', [b('Bâtir une cohorte sur votre territoire', 'mailto:actionnable@aepcna.fr?subject=Actionnable%20%E2%80%93%20une%20cohorte%20sur%20notre%20territoire', 'bouton--sarcelle'), b('Contacter Audrey Vautrin', 'mailto:actionnable@aepcna.fr', 'bouton--contour')]),
     ]), { tag: 'section', ancre: 'territoires' }),
 
     // 9. L'investissement
@@ -823,7 +823,7 @@ module.exports = function pages(BASE) {
         p('encart-sombre__texte', "L'inscription se fait après un échange téléphonique avec l'équipe projet, pour comprendre vos enjeux et vous proposer le parcours adapté. Audrey Vautrin, cheffe de projet : <a href=\"tel:+33668013700\">06 68 01 37 00</a> · <a href=\"mailto:actionnable@aepcna.fr\">actionnable@aepcna.fr</a>."),
         p('encart-sombre__note', 'Offre RSE référencée Néo Terra – Région Nouvelle-Aquitaine.'),
       ]),
-      bs('', [b('Échanger avec l’équipe', ACTIONNABLE, 'bouton--blanc'), b('Appeler Audrey Vautrin', 'tel:+33668013700', 'bouton--contour-blanc')]),
+      bs('', [b('Échanger avec l’équipe', ACTIONNABLE, 'bouton--blanc'), b('Contacter Audrey Vautrin', 'mailto:actionnable@aepcna.fr', 'bouton--contour-blanc')]),
     ])), { tag: 'section', ancre: 'contact-actionnable' }),
 
     // Bouton qui reste visible sur mobile
