@@ -290,10 +290,27 @@
 .act-logos .act-logo--region img { height: 72px; }
 .act-preuves-logos { gap: 20px; }
 
+/* Accroche secondaire de l'ouverture */
+.act-hero__question { font-size: 22px; line-height: 1.35; font-weight: 700; color: var(--ambre); max-width: 700px; }
+
+/* Fil conducteur : illustrations au trait et tracé pointillé entre les actes */
+.act-illu { position: relative; }
+.act-illu::before { content: ''; position: absolute; right: 0; top: -8px; width: 330px; height: 230px; background: center / contain no-repeat; pointer-events: none; }
+.act-illu > .entete-section { max-width: calc(100% - 360px); }
+.cohorte .act-illu::before { position: static; order: 10; width: 100%; max-width: 380px; height: 230px; margin-top: 8px; }
+.actes { position: relative; margin-top: 18px; }
+.actes::before { content: ''; position: absolute; left: 16%; right: 16%; top: -19px; border-top: 3px dotted var(--act-vert); }
+.acte { position: relative; }
+.acte::after { content: ''; position: absolute; top: -27px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--act-vert); box-shadow: 0 0 0 5px var(--act-vert-pale); }
+.act-final::before { display: none; }
+
 /* Bouton fixe sur mobile */
 .act-mobile { display: none; }
 @media (max-width: 1024px) {
   .act-hero .act-hero__grille, .cohorte, .prix { grid-template-columns: 1fr; gap: 36px; }
+  .act-illu::before { position: static; width: 260px; height: 180px; }
+  .act-illu > .entete-section { max-width: none; }
+  .actes::before, .acte::after { display: none; }
   .act-hero .act-hero__photo { justify-self: start; max-width: 320px; }
   .encart-sombre--large.act-final .wp-block-buttons { flex-direction: row; align-items: center; }
 }

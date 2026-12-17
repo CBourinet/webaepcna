@@ -651,8 +651,9 @@ module.exports = function pages(BASE) {
       g('act-hero__texte', [
         p('fil-ariane', `<a href="${U('/')}">Accueil</a> › <a href="${U('/solutions/')}">Solutions</a> › RSE Actionnable`),
         p('surtitre', 'Parcours Actionnable · Offre RSE référencée Néo Terra'),
-        t(1, 'act-hero__titre', 'Comment continuer de créer de la valeur dans un monde incertain ?'),
-        p('act-hero__intro', "Actionnable aide les dirigeants à rendre leur modèle plus robuste, à trouver de nouveaux leviers de croissance et d'économies, et à faire de la RSE un atout qui rend leurs offres désirables. En 6 mois, au sein d'une cohorte de 4 à 8 dirigeants, avec un collectif d'experts."),
+        t(1, 'act-hero__titre', 'S’adapter au changement. Devenir antifragile.'),
+        p('act-hero__question', 'Comment continuer de créer de la valeur dans un monde incertain ?'),
+        p('act-hero__intro', "Actionnable aide les dirigeants à rendre leur modèle robuste, et même antifragile : capable de sortir plus fort des chocs. De nouveaux leviers de croissance et d'économies, une RSE qui rend vos offres désirables : en 6 mois, au sein d'une cohorte de 4 à 8 dirigeants, avec un collectif d'experts."),
         bs('act-hero__actions', [b('Échanger avec l’équipe', ACTIONNABLE, 'bouton--sarcelle'), b('Découvrir le parcours', '#parcours', 'bouton--contour-blanc')]),
         p('act-hero__confiance', 'Référencé Néo Terra par la Région Nouvelle-Aquitaine · Porté avec Cinov Nouvelle-Aquitaine · AEPC labellisée RSE LUCIE'),
       ]),
@@ -685,14 +686,14 @@ module.exports = function pages(BASE) {
     ]), { tag: 'section' }),
 
     // 3. Ce qui change pour vous : quatre promesses, chacune née d'une question de dirigeant
-    g('section section--blanc', g('enveloppe pile act', [
+    g('section section--blanc', g('enveloppe pile act act-illu act-illu--antifragile', [
       g('entete-section entete-section--large', [
         p('surtitre', 'Pourquoi Actionnable'),
-        t(2, 'titre-section', 'Matières premières, IA, climat, attentes des clients : les règles du jeu changent.'),
-        p('chapeau', "Actionnable transforme ces incertitudes en décisions. Pour les PME, les entreprises artisanales, les professions libérales et toute organisation du territoire."),
+        t(2, 'titre-section', 'Les règles du jeu changent. Votre organisation peut en sortir plus forte.'),
+        p('chapeau', "Matières premières, IA, climat, attentes des clients : Actionnable transforme ces incertitudes en décisions. Pour les PME, les entreprises artisanales, les professions libérales et toute organisation du territoire."),
       ]),
       g('grille-4 promesses', [
-        promesse('icone-bouclier', 'Gagner en robustesse', '« Que se passe-t-il si un client, un fournisseur ou une ressource clé vient à manquer ? »', 'Cartographier vos risques et vos dépendances, prioriser vos enjeux, sécuriser ce qui fait tenir votre activité.'),
+        promesse('icone-bouclier', 'Gagner en robustesse, devenir antifragile', '« Que se passe-t-il si un client, un fournisseur ou une ressource clé vient à manquer ? »', 'Cartographier vos risques et vos dépendances, prioriser vos enjeux, et faire de chaque choc une occasion de progresser.'),
         promesse('icone-etoile', 'Trouver de nouvelles clés de croissance et d’économies', '« Et si vos contraintes devenaient des leviers ? »', 'Réinterroger votre modèle économique : économie de la fonctionnalité, économie circulaire, achats, nouveaux services.'),
         promesse('icone-pousse', 'Rendre vos offres désirables', '« Vos clients, vos talents et vos financeurs attendent des preuves. »', 'Faire de votre engagement un argument : dialogue avec vos parties prenantes, communication, rapport RSE.'),
         promesse('icone-filieres', 'Prendre de la hauteur', '« Et si l’on regardait votre organisation sous tous ses angles ? »', 'Un regard systémique et multidimensionnel, porté par des experts de plusieurs métiers : RSE, RH, SI, finance, performance industrielle, qualité, innovation.'),
@@ -702,7 +703,7 @@ module.exports = function pages(BASE) {
     // 4. Le parcours en trois actes
     g('section', g('enveloppe pile act', [
       g('entete-section entete-section--large', [
-        p('surtitre', 'Le parcours'),
+        p('surtitre', 'Le parcours · de l’incertitude à l’action'),
         t(2, 'titre-section', '6 mois, 9 modules, 3 actes.'),
         p('chapeau', "Un parcours généraliste et du sur-mesure : 6 jours en collectif, jusqu'à 3 jours à la carte, un module toutes les 4 semaines. Chaque module fait avancer vos livrables."),
       ]),
@@ -721,7 +722,7 @@ module.exports = function pages(BASE) {
 
     // 5. La cohorte : le cœur humain du dispositif
     g('section section--blanc', g('enveloppe grille-2 cohorte', [
-      g('entete-section', [
+      g('entete-section act-illu act-illu--collectif', [
         p('surtitre', 'La cohorte'),
         t(2, 'titre-section', 'Vous n’êtes pas seul face aux transformations.'),
         p('chapeau', "4 à 8 dirigeants d'organisations non concurrentes, de secteurs voisins et proches géographiquement. Chacun accueille à son tour les autres dans son organisation : on apprend en voyant, on progresse en partageant."),
@@ -750,7 +751,7 @@ module.exports = function pages(BASE) {
     ]), { tag: 'section' }),
 
     // 7. Ce que vous emportez
-    g('section section--blanc', g('enveloppe pile act', [
+    g('section section--blanc', g('enveloppe pile act act-illu act-illu--rapport', [
       g('entete-section entete-section--large', [
         p('surtitre', 'Ce que vous emportez'),
         t(2, 'titre-section', 'Neuf livrables, et un rapport RSE qui fait foi.'),
@@ -802,7 +803,7 @@ module.exports = function pages(BASE) {
     g('section section--sans-haut', g('enveloppe', g('encart-sombre encart-sombre--large act-final', [
       g('', [
         p('surtitre', 'Cohorte « Impulse » · 12 janvier 2027'),
-        t(3, 'encart-sombre__titre', 'La prochaine cohorte démarre le 12 janvier 2027 : 4 à 8 organisations seulement.'),
+        t(3, 'encart-sombre__titre', 'Prêt à transformer l’incertitude en avantage ? Prochaine cohorte le 12 janvier 2027, 4 à 8 organisations seulement.'),
         p('encart-sombre__texte', "L'inscription se fait après un échange téléphonique avec l'équipe projet, pour comprendre vos enjeux et vous proposer le parcours adapté. Audrey Vautrin, cheffe de projet : <a href=\"tel:+33668013700\">06 68 01 37 00</a> · <a href=\"mailto:actionnable@aepcna.fr\">actionnable@aepcna.fr</a>."),
         p('encart-sombre__note', 'Offre RSE référencée Néo Terra – Région Nouvelle-Aquitaine.'),
       ]),
@@ -821,8 +822,8 @@ module.exports = function pages(BASE) {
     ...S.posts,
     { slug: 'solutions', seo_title: "Performance industrielle, RSE, stratégie et formation | AEPC NA", title: 'Nos solutions', content: solutions,
       description: "Exemples de projets menés par l'AEPC Nouvelle-Aquitaine pour des ETI, grands groupes, filières et acteurs publics, et parcours RSE Actionnable pour les PME." },
-    { slug: 'rse-actionnable', seo_title: "Actionnable : parcours RSE pour gagner en robustesse | AEPC NA", title: 'RSE Actionnable', content: actionnable,
-      description: "Actionnable, parcours RSE référencé Néo Terra pour les dirigeants de Nouvelle-Aquitaine : robustesse, nouvelles clés de croissance, offres désirables. Cohorte de 4 à 8, 6 mois." },
+    { slug: 'rse-actionnable', seo_title: "Actionnable : s’adapter au changement, devenir antifragile | AEPC NA", title: 'RSE Actionnable', content: actionnable,
+      description: "Actionnable, parcours RSE référencé Néo Terra : s’adapter au changement et devenir antifragile. Robustesse, croissance, offres désirables, en cohorte de 4 à 8 dirigeants." },
     { slug: 'adherer', seo_title: "Consultant indépendant : rejoindre l'AEPC Nouvelle-Aquitaine", title: "Rejoindre l'AEPC", content: adherer,
       description: "Consultant indépendant en Nouvelle-Aquitaine ? Rejoignez l'AEPC pour répondre ensemble aux appels d'offres dans un cadre juridique, technique et outillé." },
     { slug: 'mentions-legales', seo_title: "Mentions légales | AEPC Nouvelle-Aquitaine", title: 'Mentions légales', content: mentionsLegales,

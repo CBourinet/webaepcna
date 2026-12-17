@@ -5,7 +5,7 @@ const path = require('path');
 const { groupe: g, para: p, bouton: b, boutons: bs } = require('./blocs');
 
 const BASE = process.argv[2] ?? '/site';
-const VERSION = '2.0.0';
+const VERSION = '2.0.1';
 const RACINE = path.join(__dirname, '..');
 const THEME = path.join(RACINE, 'aepcna');
 const U = chemin => `${BASE}${chemin}`;
@@ -86,11 +86,39 @@ const ILLUS = {
     return svgIllu(`<path d='M150 262H440' stroke='${CYAN}' stroke-opacity='.35' stroke-width='3'/><path d='M290 262V176l36-26v26l36-26v26l36-26v112' stroke='${CYAN}' stroke-opacity='.7' stroke-width='3'/><path d='M398 150V96h16v54' stroke='${CYAN}' stroke-opacity='.55' stroke-width='3'/><circle cx='232' cy='212' r='24' stroke='${CYAN}' stroke-opacity='.7' stroke-width='3'/>${dents}<circle cx='232' cy='212' r='8' fill='${AMBRE}'/><path d='M160 140l50-24 40 14 64-46' stroke='${AMBRE}' stroke-width='3.5'/><path d='M296 82h20v20' stroke='${AMBRE}' stroke-width='3.5'/><circle cx='160' cy='140' r='5' fill='${AMBRE}'/>`);
   })(),
 };
+// Fil conducteur de la page Actionnable : courbe antifragile, collectif, chemin
+// vers le rapport RSE, élan final. Traits marine sur fond clair, vert du
+// kakémono et touches ambre.
+const MARINE = '#0F3D66', VERT = '#6FAE3A';
+const ACT_ILLUS = {
+  // Une organisation antifragile : elle encaisse le choc puis repart plus haut qu'avant.
+  antifragile: svgIllu(`<path d='M24 262H440' stroke='${MARINE}' stroke-opacity='.18' stroke-width='2'/><path d='M24 178H436' stroke='${MARINE}' stroke-opacity='.3' stroke-width='2' stroke-dasharray='4 8'/><path d='M30 178C70 178 104 176 136 180L168 236C186 266 214 252 238 214C266 168 300 122 342 96C374 76 404 64 426 58' stroke='${VERT}' stroke-width='4.5'/><path d='M402 48l26 10-14 23' stroke='${VERT}' stroke-width='4.5'/><path d='M166 92l-20 40h18l-14 34 34-48h-19l13-26z' fill='${AMBRE}'/><circle cx='136' cy='180' r='7' fill='#FFFFFF' stroke='${MARINE}' stroke-width='3'/><circle cx='182' cy='248' r='7' fill='#FFFFFF' stroke='${MARINE}' stroke-width='3'/><circle cx='300' cy='126' r='7' fill='#FFFFFF' stroke='${VERT}' stroke-width='3'/><circle cx='30' cy='178' r='5' fill='${MARINE}' fill-opacity='.45'/>`),
+  // Le collectif : des dirigeants reliés autour d'un centre commun.
+  collectif: (() => {
+    const cx = 230, cy = 160, R = 112, n = 7;
+    const pts = Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [r1(cx + R * Math.cos(a)), r1(cy + R * Math.sin(a))]; });
+    const rayons = pts.map(([x, y]) => `<line x1='${cx}' y1='${cy}' x2='${x}' y2='${y}' stroke='${MARINE}' stroke-opacity='.22' stroke-width='2'/>`).join('');
+    const anneau = pts.map(([x, y], i) => { const [x2, y2] = pts[(i + 1) % n]; return `<line x1='${x}' y1='${y}' x2='${x2}' y2='${y2}' stroke='${VERT}' stroke-opacity='.55' stroke-width='2.5' stroke-dasharray='2 7'/>`; }).join('');
+    const noeuds = pts.map(([x, y], i) => `<circle cx='${x}' cy='${y}' r='14' fill='#FFFFFF' stroke='${i % 3 === 0 ? VERT : MARINE}' stroke-opacity='.85' stroke-width='3'/><circle cx='${x}' cy='${y}' r='4.5' fill='${i % 3 === 0 ? VERT : MARINE}' fill-opacity='.8'/>`).join('');
+    return svgIllu(`${rayons}${anneau}${noeuds}<circle cx='${cx}' cy='${cy}' r='30' fill='#FFFFFF' stroke='${AMBRE}' stroke-width='4'/><path d='M${cx - 11} ${cy}l7 7 15-15' stroke='${AMBRE}' stroke-width='4'/>`);
+  })(),
+  // Le chemin des 9 modules jusqu'au rapport RSE validé.
+  rapport: (() => {
+    const pts = Array.from({ length: 9 }, (_, i) => [r1(40 + i * 40), r1(240 - i * 16 - 30 * Math.sin(i * 0.9))]);
+    const chemin = 'M' + pts.map(([x, y]) => `${x} ${y}`).join(' L');
+    const jalons = pts.slice(0, 8).map(([x, y], i) => `<circle cx='${x}' cy='${y}' r='7' fill='#FFFFFF' stroke='${i < 3 ? VERT : MARINE}' stroke-opacity='${i < 3 ? 1 : 0.6}' stroke-width='3'/>`).join('');
+    const [fx, fy] = pts[8];
+    return svgIllu(`<path d='${chemin}' stroke='${VERT}' stroke-width='3' stroke-dasharray='1 9'/>${jalons}<rect x='${fx - 6}' y='${fy - 64}' width='58' height='74' rx='7' fill='#FFFFFF' stroke='${MARINE}' stroke-opacity='.85' stroke-width='3'/><path d='M${fx + 6} ${fy - 44}h34M${fx + 6} ${fy - 31}h34M${fx + 6} ${fy - 18}h22' stroke='${MARINE}' stroke-opacity='.5' stroke-width='3'/><circle cx='${fx + 50}' cy='${fy + 6}' r='16' fill='${AMBRE}'/><path d='M${fx + 43} ${fy + 6}l5 5 9-10' stroke='#0B2A47' stroke-width='3'/>`);
+  })(),
+};
+
 const illustrations = [
   '/* ---------- Illustrations des bandeaux (générées par theme/src/build.js) ---------- */',
   `.bandeau-page::after { background-image: ${ILLUS.anneaux}; }`,
   ...[['collectif', ['qui-sommes-nous', 'nos-consultants', 'adherer', 'contact']], ['parcours', ['rse-actionnable']], ['usine', ['usine-du-futur', 'solutions']]]
     .map(([nom, pages]) => `${pages.map(sl => `.page-${sl} .bandeau-page::after`).join(', ')} { background-image: ${ILLUS[nom]}; }`),
+  '/* Fil conducteur de la page Actionnable */',
+  ...Object.entries(ACT_ILLUS).map(([nom, uri]) => `.act-illu--${nom}::before { background-image: ${uri}; }`),
 ].join('\n');
 
 // ---------- style.css ----------

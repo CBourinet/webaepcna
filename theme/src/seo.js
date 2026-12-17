@@ -23,6 +23,7 @@ module.exports = function seo(BASE, { carte, chiffre, CONTACT }) {
     ],
     'rse-actionnable': [
       ["À qui s'adresse le parcours Actionnable ?", "Aux acteurs économiques de Nouvelle-Aquitaine : PME, entreprises artisanales, professions libérales et toute organisation qui veut structurer sa démarche RSE, gagner en robustesse et en faire un levier de performance, sans programme à monter elle-même."],
+      ['Que veut dire « antifragile » ?', `Une organisation robuste résiste aux chocs ; une organisation antifragile en tire parti pour progresser. C'est l'ambition d'Actionnable : vous aider à transformer les incertitudes en occasions d'adapter votre modèle. Charles Bourinet, président de l'AEPC Nouvelle-Aquitaine, en parle dans ${lien('son analyse pour Placéco', U('/actualites/antifragilite-inquietudes-dirigeants-nouvelle-aquitaine/'))}.`],
       ['Faut-il déjà connaître la RSE ?', "Non. Le parcours commence par les fondamentaux : le contexte, puis les questions centrales et les principes de la norme ISO 26000. Les experts vous accompagnent ensuite module après module."],
       ['Combien de temps cela me demande-t-il ?', "6 jours en collectif sur 6 mois, à raison d'un module toutes les 4 semaines, et jusqu'à 3 jours à la carte selon vos besoins."],
       ['Combien coûte Actionnable ?', "2 227,50 € HT par organisation pour les 6 jours d'accompagnement collectif, et 371,25 € HT par module complémentaire à la carte."],
