@@ -106,9 +106,15 @@ module.exports = function pages(BASE) {
     ]), { tag: 'section' });
 
   // Membre d'une équipe projet : portrait rond, rôle, nom, mission.
-  const membre = (photo, nom, role, desc) => g('membre', [
+  const membre = (photo, nom, desc, mission) => g('membre', [
+    t(3, 'membre__nom', nom),
+    p('membre__desc', desc),
     img(photo, `Portrait de ${nom}`, 'membre__photo', 'full'),
-    g('membre__corps', [p('membre__role', role), t(3, 'membre__nom', nom), p('membre__desc', desc)]),
+    p('membre__mission', mission),
+  ]);
+  const pole = (titre_, membres, classe) => g(`pole ${classe}`, [
+    t(3, 'pole__titre', titre_),
+    g('pole__membres', membres),
   ]);
 
   const S = require('./seo')(BASE, { carte, chiffre, CONTACT });
@@ -743,10 +749,14 @@ module.exports = function pages(BASE) {
         t(2, 'titre-section', 'Une équipe projet à vos côtés, un collectif d’experts derrière elle.'),
         p('chapeau', "25 consultants experts régionaux de l'AEPC Nouvelle-Aquitaine et de Cinov Nouvelle-Aquitaine, en collaboration avec la CPC Nouvelle-Aquitaine, garante de la professionnalisation et de la déontologie des consultants."),
       ]),
-      g('grille-3 equipe-projet', [
-        membre('photo-audrey-vautrin', 'Audrey Vautrin', 'Cheffe de projet', 'Responsable RSE et évaluatrice ICA en R.S.'),
-        membre('photo-pascal-prevost', 'Pascal Prevost', 'PMO', 'Consultant formateur et coach en performance industrielle et services.'),
-        membre('photo-virginie-larroude', 'Virginie Larroudé', 'PMO', 'Consultante formatrice et auditrice en RSE, QVCT et SSE.'),
+      g('equipe-projet', [
+        pole('2 chargés de mission', [
+          membre('photo-virginie-larroude', 'Virginie Larroudé', 'Consultante formatrice et auditrice en RSE, QVCT et SSE', 'Sujets RH et équipe'),
+          membre('photo-pascal-prevost', 'Pascal Prevost', 'Consultant formateur et coach en performance industrielle et services', 'Processus et modèle économique'),
+        ], 'pole--large'),
+        pole('1 cheffe de projet PMO', [
+          membre('photo-audrey-vautrin', 'Audrey Vautrin', 'Responsable RSE et évaluatrice ICA en Responsabilité sociétale', 'Coordination et pilotage du projet'),
+        ], 'pole--pmo'),
       ]),
       g('puces', ['RSE', 'HSE', 'RH', 'Qualité', 'Performance industrielle', 'Modèle économique', 'Économie de la fonctionnalité', 'Commerce', 'Achats', 'Supply', 'Systèmes d’information', 'Bilan carbone', 'Biodiversité', 'Eau'].map(x => p('puce', x))),
     ]), { tag: 'section' }),

@@ -202,13 +202,17 @@
 
 /* Équipe projet (photos) */
 .equipe-projet__titre { font-size: 22px; color: var(--blanc); }
-.membre { background: var(--blanc); border-radius: 14px; padding: 24px; display: flex; align-items: center; gap: 18px; }
-.membre .membre__photo { flex: none; width: 88px; height: 88px; margin: 0; }
-.membre .membre__photo img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 3px var(--ambre-pale); }
-.membre__corps { display: flex; flex-direction: column; gap: 4px; }
-.membre__role { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sarcelle); }
-.membre__nom { font-size: 20px; line-height: 1.25; color: var(--encre); margin: 0; }
-.membre__desc { font-size: 14px; line-height: 1.5; color: var(--texte); }
+.equipe-projet { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: stretch; }
+.pole { background: var(--blanc); border-radius: 14px; border-top: 6px solid var(--sarcelle); padding: 28px 24px 30px; display: flex; flex-direction: column; gap: 22px; }
+.pole__titre { margin: 0; text-align: center; font-size: 26px; line-height: 1.2; color: var(--encre); }
+.pole__membres { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; flex: 1; }
+.membre { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.membre__nom { margin: 0; font-size: 21px; line-height: 1.25; color: #2E5E45; }
+.membre__desc { margin: 0; font-size: 15px; line-height: 1.45; color: var(--texte); max-width: 300px; min-height: 2.9em; }
+.membre .membre__photo { width: 150px; height: 150px; margin: 8px 0; }
+.membre .membre__photo img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 4px var(--ambre-pale); }
+.membre__mission { margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--ligne); font-size: 16px; font-weight: 600; color: var(--encre); width: 100%; }
+@media (max-width: 1024px) { .equipe-projet { grid-template-columns: 1fr; } }
 
 
 /* =====================================================================
