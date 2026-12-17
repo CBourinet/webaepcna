@@ -178,7 +178,7 @@ module.exports = function seo(BASE, { carte, chiffre, CONTACT }) {
       ]),
       p('', `Pour rencontrer l'équipe projet pendant le salon, écrivez à <a href="mailto:actionnable@aepcna.fr">actionnable@aepcna.fr</a>. Tout le détail du parcours : ${lien('RSE Actionnable', U('/rse-actionnable/'))}.`),
     ],
-    ['Vous êtes une PME ?', 'Réservez votre diagnostic flash au salon NéoBusiness, les 25 et 26 novembre.', 'Réserver un diagnostic flash', 'mailto:actionnable@aepcna.fr']);
+    ['Vous êtes une PME ?', 'Découvrez le parcours RSE Actionnable.', 'Découvrir le parcours', U('/rse-actionnable/')]);
 
   // ---------- Page Usine du Futur ----------
   const usineDuFutur = [
