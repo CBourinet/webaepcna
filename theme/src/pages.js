@@ -744,8 +744,8 @@ module.exports = function pages(BASE) {
       ]),
       g('grille-3 equipe-projet', [
         membre('photo-audrey-vautrin', 'Audrey Vautrin', 'Cheffe de projet', 'Responsable RSE et évaluatrice ICA en R.S.'),
-        membre('photo-pascal-prevost', 'Pascal Prevost', 'PMO', 'Planning, livrables, reporting et suivi de la cohorte.'),
-        membre('photo-virginie-larroude', 'Virginie Larroudé', 'PMO', 'Planning, livrables, reporting et suivi de la cohorte.'),
+        membre('photo-pascal-prevost', 'Pascal Prevost', 'PMO', 'Consultant formateur et coach en performance industrielle et services.'),
+        membre('photo-virginie-larroude', 'Virginie Larroudé', 'PMO', 'Consultante formatrice et auditrice en RSE, QVCT et SSE.'),
       ]),
       g('puces', ['RSE', 'HSE', 'RH', 'Qualité', 'Performance industrielle', 'Modèle économique', 'Économie de la fonctionnalité', 'Commerce', 'Achats', 'Supply', 'Systèmes d’information', 'Bilan carbone', 'Biodiversité', 'Eau'].map(x => p('puce', x))),
     ]), { tag: 'section' }),
