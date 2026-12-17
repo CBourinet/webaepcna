@@ -193,6 +193,14 @@ function aepcna_deploy( $source, $etapes = array( 'sauvegarde', 'theme', 'medias
 				'post_name'    => $pg['slug'],
 				'post_status'  => 'publish',
 				'post_content' => $contenu,
+				// Titre et description Yoast enregistrés AVANT les hooks de sauvegarde :
+				// Yoast reconstruit alors son index avec les bonnes valeurs.
+				'meta_input'   => array_filter(
+					array(
+						'_yoast_wpseo_metadesc' => $pg['description'] ?? '',
+						'_yoast_wpseo_title'    => $pg['seo_title'] ?? '',
+					)
+				),
 			);
 			if ( 'post' === $type ) {
 				// Articles : signés par le président, classés en Actualités, datés à leur première publication.
